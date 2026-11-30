@@ -38,6 +38,24 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.28627452, 0.28627452, 0.28627452, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ntfq"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.16796875, 0.16796875, 0.16796875, 0.61960787)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpd6r"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cux3s"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.078125, 0.078125, 0.078125, 0.5019608)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5f061"]
 bg_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
 
@@ -66,6 +84,9 @@ MarginContainer/constants/margin_top = 8
 MenuBar/styles/hover = SubResource("StyleBoxFlat_djrnc")
 MenuBar/styles/normal = SubResource("StyleBoxFlat_gwdsb")
 MenuBar/styles/pressed = SubResource("StyleBoxFlat_nthf8")
+OptionButton/styles/hover = SubResource("StyleBoxFlat_0ntfq")
+OptionButton/styles/normal = SubResource("StyleBoxFlat_hpd6r")
+OptionButton/styles/pressed = SubResource("StyleBoxFlat_cux3s")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_5f061")
 PopupMenu/colors/font_hover_color = Color(1, 1, 1, 1)
 PopupMenu/styles/hover = SubResource("StyleBoxFlat_k7a22")

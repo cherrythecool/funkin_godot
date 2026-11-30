@@ -182,7 +182,9 @@ func _process(_delta: float) -> void:
 		start_song()
 
 		if load_settings[&"start_time"] != -1.0:
-			skip_to(maxf(load_settings[&"start_time"] - 1.0, 0))
+			if load_settings[&"start_time"] > 1.0:
+				skip_to(maxf(load_settings[&"start_time"] - 1.0, 0))
+
 			load_settings[&"start_time"] = -1.0
 
 

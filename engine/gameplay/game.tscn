@@ -59,7 +59,8 @@ metadata/_custom_type_script = "uid://dp70bbdhoqpo0"
 script = ExtResource("1_tneyb")
 strumlines = {
 &"opponent": NodePath("OpponentStrumline"),
-&"player": NodePath("PlayerStrumline")
+&"player": NodePath("PlayerStrumline"),
+&"spectator": NodePath("SpectatorStrumline")
 }
 asset_loader = NodePath("AssetLoader")
 song_player = NodePath("SongPlayer")
@@ -93,6 +94,11 @@ metadata/_custom_type_script = "uid://3n2aou2bthat"
 [node name="OpponentStrumline" type="Node" parent="." unique_id=1318353459]
 script = ExtResource("6_vvk6n")
 strumline = &"opponent"
+metadata/_custom_type_script = "uid://3n2aou2bthat"
+
+[node name="SpectatorStrumline" type="Node" parent="." unique_id=879879065]
+script = ExtResource("6_vvk6n")
+strumline = &"spectator"
 metadata/_custom_type_script = "uid://3n2aou2bthat"
 
 [node name="StageParent" type="Node2D" parent="." unique_id=899799479]

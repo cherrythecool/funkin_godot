@@ -47,6 +47,20 @@ func _input(event: InputEvent) -> void:
 		):
 			selected_notes.clear()
 
+	var step_multiplier := 1.0
+	if Input.is_action_pressed(&"shift"):
+		step_multiplier = 0.25
+
+	if event.is_action(&"chart_lengthen_note") and event.is_pressed():
+		for selected: NoteData in selected_notes:
+			selected.length += Conductor.beat_delta / 4.0 * step_multiplier
+			selected.sustain_step += 1.0 * step_multiplier
+
+	if event.is_action(&"chart_shorten_note") and event.is_pressed():
+		for selected: NoteData in selected_notes:
+			selected.length = maxf(selected.length - Conductor.beat_delta / 4.0 * step_multiplier, 0)
+			selected.sustain_step = maxf(selected.sustain_step - 1.0 * step_multiplier, selected.step)
+
 
 func _gui_input(event: InputEvent) -> void:
 	if (
@@ -73,8 +87,10 @@ func _gui_input(event: InputEvent) -> void:
 			var step := Conductor.step + note_column_offset + grid_position.y
 			target_index = 0
 
-			if step < 0:
+			if step < -0.1:
 				return
+
+			step = maxf(step, 0)
 
 			var note := NoteData.new()
 			note.time = Conductor.get_time_at_step(step, Conductor.timing_changes)
@@ -133,14 +149,21 @@ func _draw() -> void:
 	var offset := -current_step * grid_size
 	var first_column: int = floori(current_step + first_column_offset)
 	var last_column: int = floori(current_step + last_column_offset)
+	var last_FUCKING_CHUD: int = column_range[column_range.size() - 1]
 
 	for column: int in column_range:
 		for row: int in rows:
+			var rect_mod := Color.WHITE
 			var rect := Rect2(grid_size * float(row), grid_size * float(column), grid_size, grid_size)
 			rect.position.y = wrapf(rect.position.y + offset, -grid_size, (columns + 1 + column_end_offset) * grid_size)
+
+			# TODO: FIX THIS FUCKING WHAT?????
+			if rect.position.y - offset < grid_size * (last_FUCKING_CHUD - 3) - 0.5:
+				rect_mod = Color(0.3, 0.3, 0.5, 1.0)
+
 			draw_rect(
 				rect,
-				color_1 if (column + row) % 2 == 0 else color_2,
+				rect_mod * (color_1 if (column + row) % 2 == 0 else color_2),
 			)
 
 	if mouse_active:

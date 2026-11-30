@@ -5,6 +5,11 @@ static var chart: Chart
 static var metadata: SongMetadata
 static var last_play_time: float = -1
 
+static var song_name: StringName = &"bopeebo_erect"
+static var difficulty: StringName = &"nightmare"
+static var songs_folder: String = "res://mods/funkin/songs/"
+static var note_snapping: float = 1.0
+
 signal chart_loaded
 signal time_shifted
 signal snap_changed(value: float)
@@ -13,34 +18,18 @@ signal snap_changed(value: float)
 @export var strumlines: HBoxContainer
 @export var note_snap_option: OptionButton
 
-@export var song_name: StringName = &"bopeebo_erect"
-@export var difficulty: StringName = &"nightmare"
-@export var songs_folder: String = "res://mods/funkin/songs/"
-
-var note_snapping: float = 1.0
 var strumline_scene: PackedScene = load("uid://cqfutljqtrg70")
 
 
 func _ready() -> void:
 	if not chart:
-		chart = Chart.load_chart(
-			"%s/%s" % [
-				songs_folder,
-				song_name,
-			],
-			difficulty,
-		)
-		metadata = SongMetadata.load_from_song(song_name, songs_folder)
+		load_chart_from_current()
 
 	if chart:
 		chart_loaded.connect(_on_chart_loaded)
 		chart_loaded.emit()
 
-	MenuSounds.music.stop()
-	song_player.stream = Tracks.load_tracks(
-		song_name,
-		songs_folder,
-	)
+	load_tracks_from_current()
 	song_player.finished.connect(_on_song_finished)
 	snap_changed.emit(note_snapping)
 
@@ -76,10 +65,32 @@ func _unhandled_input(event: InputEvent) -> void:
 			song_player.stream_paused = not song_player.stream_paused
 			Conductor.active = not song_player.stream_paused
 
-	if event.is_action_pressed(&"chart_scroll_up"):
+	if event.is_action(&"chart_scroll_up") and event.is_pressed():
 		shift_time(-Conductor.beat_delta / 4.0)
-	if event.is_action_pressed(&"chart_scroll_down"):
+	if event.is_action(&"chart_scroll_down") and event.is_pressed():
 		shift_time(Conductor.beat_delta / 4.0)
+
+
+func load_chart_from_current() -> void:
+	chart = Chart.load_chart(
+		"%s/%s" % [
+			songs_folder,
+			song_name,
+		],
+		difficulty,
+	)
+	metadata = SongMetadata.load_from_song(song_name, songs_folder)
+
+	if chart:
+		chart_loaded.emit()
+
+
+func load_tracks_from_current() -> void:
+	MenuSounds.music.stop()
+	song_player.stream = Tracks.load_tracks(
+		song_name,
+		songs_folder,
+	)
 
 
 func shift_time(amount: float) -> void:
