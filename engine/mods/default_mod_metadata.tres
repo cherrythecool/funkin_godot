@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ModMetadata" format=3 uid="uid://djmm418i14dmh"]
+
+[ext_resource type="Script" uid="uid://ci3l2l4tvd7en" path="res://engine/mods/mod_metadata.gd" id="1_hxupj"]
+[ext_resource type="Image" uid="uid://6hlha56pn1t4" path="res://engine/default_icon.png" id="2_oxb4r"]
+
+[resource]
+script = ExtResource("1_hxupj")
+display_name = "Module"
+window_title = "Friday Night Funkin'"
+window_icon = ExtResource("2_oxb4r")
+metadata/_custom_type_script = "uid://ci3l2l4tvd7en"

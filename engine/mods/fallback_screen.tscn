@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b1avobaxkcjon"]
 
 [ext_resource type="Script" uid="uid://b6ydf4mbyjiwc" path="res://engine/common/alphabet/alphabet.gd" id="1_50223"]
-[ext_resource type="Script" uid="uid://cocheymwvks4d" path="res://engine/fallback_screen.gd" id="1_xvti2"]
+[ext_resource type="Script" uid="uid://cocheymwvks4d" path="res://engine/mods/fallback_screen.gd" id="1_xvti2"]
 
 [node name="FallbackScreen" type="Control" unique_id=1046240421 node_paths=PackedStringArray("keybind_display")]
 layout_mode = 3

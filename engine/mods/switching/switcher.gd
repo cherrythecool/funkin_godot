@@ -73,7 +73,7 @@ func _input(event: InputEvent) -> void:
 		hide()
 		SaveData.set_save_value(&"module", "current_module", current_modules[selected])
 		SceneManager._return_scene_path = ""
-		SceneManager.swap_to_file("res://engine/main.tscn")
+		ModLoader.load_mod(current_modules[selected])
 	elif event.is_action_pressed(&"menu_cancel"):
 		get_viewport().set_input_as_handled()
 		hide()
@@ -137,12 +137,12 @@ func recreate_panels() -> void:
 	FunkinUtils.free_children_from(mod_container)
 
 	for module: String in current_modules:
-		var metadata:ModMetaData = ModMetaData.new()
+		var metadata := ModMetadata.new()
 		metadata.display_name = module
-		
+
 		if ResourceLoader.exists("res://mods/%s/meta.tres" % module):
 			metadata = load("res://mods/%s/meta.tres" % module)
-				
+
 		var panel := module_panel.instantiate()
 		panel.name = &"module_%s" % module
 		panel.get_node(^"ModuleName").text = metadata.display_name
