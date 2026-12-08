@@ -75,10 +75,13 @@ func _gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"chart_place_note") and target:
 		var closest := get_my_current_note()
 		if closest:
-			selected_notes.clear()
+			if not Input.is_action_pressed(&"shift"):
+				selected_notes.clear()
+
 			selected_notes.push_back(closest)
 		else:
 			selected_notes.clear()
+
 			var draw_info := get_draw_info()
 			var grid_size: float = draw_info[&"grid_size"]
 			var note_column_offset: int = draw_info[&"note_column_offset"]
