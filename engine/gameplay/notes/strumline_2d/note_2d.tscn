@@ -23,7 +23,6 @@ hold_tail = NodePath("HoldClip/Hold/Tail")
 modulate = Color(1, 1, 1, 0.70000005)
 clip_contents = true
 layout_mode = 3
-anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5

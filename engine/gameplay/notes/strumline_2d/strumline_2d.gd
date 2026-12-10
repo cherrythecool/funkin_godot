@@ -132,7 +132,7 @@ func spawn_notes() -> void:
 		if note.length <= 0.0:
 			note_node.hold_clip.hide()
 		else:
-			note_node.hold_clip.size.y = get_note_hold_height(note_node, real_scroll_speed)
+			note_node.hold_clip.offset_bottom = get_note_hold_height(note_node, real_scroll_speed)
 			note_node.hold_clip.scale.y = -1.0 if downscroll else 1.0
 
 		note_node.apply_skin(skin)
@@ -167,8 +167,8 @@ func update_notes(receptor: Receptor2D) -> void:
 			note_node.hold_clip.scale.y = scroll_scale
 
 			var clip_height := get_note_hold_height(note_node, real_scroll_speed)
-			if note_node.hold_clip.size.y != clip_height:
-				note_node.hold_clip.size.y = clip_height
+			if note_node.hold_clip.offset_bottom != clip_height:
+				note_node.hold_clip.offset_bottom = clip_height
 
 		if (
 			note_node.data.state == NoteData.NoteState.HIT or
@@ -241,7 +241,7 @@ func _on_note_hit(note_data: NoteData) -> void:
 		return
 
 	note_node.sustain_offset = note_data.time - time
-	note_node.hold_clip.size.y = get_note_hold_height(note_node, get_scroll_speed())
+	note_node.hold_clip.offset_bottom = get_note_hold_height(note_node, get_scroll_speed())
 
 
 func _set_parent(new_parent: StrumlineManager) -> void:
