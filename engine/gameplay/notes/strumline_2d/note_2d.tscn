@@ -23,16 +23,13 @@ hold_tail = NodePath("HoldClip/Hold/Tail")
 modulate = Color(1, 1, 1, 0.70000005)
 clip_contents = true
 layout_mode = 3
-anchors_preset = 7
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 1.0
 offset_left = -17.5
 offset_right = 17.5
 offset_bottom = 428.0
 grow_horizontal = 2
-grow_vertical = 0
 pivot_offset_ratio = Vector2(0.5, 0)
 
 [node name="Hold" type="TextureRect" parent="HoldClip" unique_id=956618562]
