@@ -191,9 +191,10 @@ func update_notes(receptor: Receptor2D) -> void:
 			)
 
 	for removed: Note2D in notes_to_remove:
-		notes.erase(removed)
 		if is_instance_valid(removed):
 			removed.queue_free()
+
+		notes.erase(removed)
 
 
 func update_skin() -> void:
