@@ -18,8 +18,6 @@ func _enter_tree() -> void:
 
 	add_dock(dock)
 
-	_make_visible(false)
-
 
 func _exit_tree() -> void:
 	if dock:

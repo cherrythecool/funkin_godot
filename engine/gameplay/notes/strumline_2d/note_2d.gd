@@ -19,6 +19,7 @@ extends Node2D
 var sustain_offset: float = 0.0
 var index: int = 0
 var data: NoteData
+var skin: NoteSkin
 
 
 func _ready() -> void:
@@ -33,7 +34,9 @@ func _process(_delta: float) -> void:
 	hold_clip.modulate.a = data.grace_timer / Conductor.sustain_release_delta
 
 
-func apply_skin(skin: NoteSkin) -> void:
+func apply_skin(skin_: NoteSkin) -> void:
+	skin = skin_
+
 	if not is_instance_valid(skin):
 		return
 
@@ -53,17 +56,10 @@ func apply_skin(skin: NoteSkin) -> void:
 
 	hold_clip.size.x = skin.sustain_size
 	hold_clip.position.x = -hold_clip.size.x / 2.0
-
 	hold_tail.size.x = skin.sustain_tail_size
-	hold_tail.offset_left = -skin.sustain_tail_size / 2.0
-	hold_tail.offset_right = skin.sustain_tail_size / 2.0
 
 	hold_frames = skin.get_note_frames()
 	update_hold()
-
-	var tail_height := hold_tail.texture.get_height() * skin.note_scale.y
-	hold_rect.offset_bottom = -tail_height
-	hold_tail.offset_bottom = tail_height
 
 	if skin.sustain_tile_texture:
 		hold_rect.stretch_mode = TextureRect.STRETCH_TILE
@@ -83,6 +79,14 @@ func update_hold() -> void:
 	if hold_frames:
 		hold_tail.texture = hold_frames.get_frame_texture(&"%s sustain end" % direction, 0)
 		hold_rect.texture = hold_frames.get_frame_texture(&"%s sustain" % direction, 0)
+
+
+func update_tail_size() -> void:
+	var tail_height: float = 45
+	if skin:
+		tail_height = hold_tail.texture.get_height() * skin.note_scale.y
+
+	hold_tail.size.y = tail_height
 
 
 func play_animation(anim_name: StringName, force: bool = false) -> void:

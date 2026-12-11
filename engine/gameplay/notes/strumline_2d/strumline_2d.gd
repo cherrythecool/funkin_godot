@@ -128,14 +128,13 @@ func spawn_notes() -> void:
 		note_node.direction = receptor.direction
 		note_node.data = note
 		note_node.index = current_index
+		note_node.apply_skin(skin)
 
 		if note.length <= 0.0:
 			note_node.hold_clip.hide()
 		else:
 			note_node.hold_clip.offset_bottom = get_note_hold_height(note_node, real_scroll_speed)
 			note_node.hold_clip.scale.y = -1.0 if downscroll else 1.0
-
-		note_node.apply_skin(skin)
 
 		receptor.notes.push_back(note_node)
 		notes_parent.add_child(note_node)
@@ -158,7 +157,6 @@ func update_notes(receptor: Receptor2D) -> void:
 			continue
 
 		if note_node.index < parent_index:
-			note_node.queue_free()
 			notes_to_remove.push_back(note_node)
 			continue
 
@@ -169,12 +167,12 @@ func update_notes(receptor: Receptor2D) -> void:
 			var clip_height := get_note_hold_height(note_node, real_scroll_speed)
 			if note_node.hold_clip.offset_bottom != clip_height:
 				note_node.hold_clip.offset_bottom = clip_height
+				note_node.update_tail_size()
 
 		if (
 			note_node.data.state == NoteData.NoteState.HIT or
 			note_node.data.state == NoteData.NoteState.MISSED
 		):
-			note_node.queue_free()
 			notes_to_remove.push_back(note_node)
 			continue
 		elif note_node.data.state == NoteData.NoteState.HELD:
@@ -194,6 +192,8 @@ func update_notes(receptor: Receptor2D) -> void:
 
 	for removed: Note2D in notes_to_remove:
 		notes.erase(removed)
+		if is_instance_valid(removed):
+			removed.queue_free()
 
 
 func update_skin() -> void:
@@ -228,16 +228,22 @@ func _on_note_hit(note_data: NoteData) -> void:
 	if note_data.state != NoteData.NoteState.ALIVE or receptor.notes.is_empty():
 		return
 
-	# note: this only works because input only ever hits the first note
-	# time-wise, so if that was ever changed then this would need to be adjusted
-	var note_node: Note2D = receptor.notes[0]
+	var note_node: Note2D
+	for note: Note2D in receptor.notes:
+		if note.data == note_data:
+			note_node = note
+			break
+
+	if not note_node:
+		return
+
 	if note_data.length <= 0.0:
 		note_node.queue_free()
 		receptor.notes.remove_at(0)
 		return
 
 	var time := parent.get_time()
-	if time >= note_data.time:
+	if time >= note_data.time or note_node.sustain_offset != 0:
 		return
 
 	note_node.sustain_offset = note_data.time - time
