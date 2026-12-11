@@ -56,7 +56,10 @@ func apply_skin(skin_: NoteSkin) -> void:
 
 	hold_clip.size.x = skin.sustain_size
 	hold_clip.position.x = -hold_clip.size.x / 2.0
+
 	hold_tail.size.x = skin.sustain_tail_size
+	hold_tail.offset_left = -skin.sustain_tail_size / 2.0
+	hold_tail.offset_right = skin.sustain_tail_size / 2.0
 
 	hold_frames = skin.get_note_frames()
 	update_hold()
