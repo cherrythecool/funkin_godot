@@ -35,7 +35,7 @@ static func load_mod(module_name: String) -> void:
 	if ResourceLoader.exists(target_path):
 		SceneManager.swap_to_file(target_path)
 	else:
-		SceneManager.swap_to_file("res://engine/fallback_screen.tscn")
+		SceneManager.swap_to_file("uid://b1avobaxkcjon")
 
 	update_window()
 
