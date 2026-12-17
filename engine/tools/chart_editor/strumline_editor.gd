@@ -16,6 +16,10 @@ var mouse_active := false
 var snapping_value: float = 1.0
 var prev_hover := false
 var selected_notes: Array[NoteData] = []
+var click_start := Vector2.INF
+var click_closest: NoteData
+var moving_fag := false
+var allow_select_note := true
 
 
 func _ready() -> void:
@@ -40,12 +44,17 @@ func _input(event: InputEvent) -> void:
 		if event is not InputEventMouseButton:
 			return
 
+		# make no break when selecting and moving and change snap
 		event = event as InputEventMouseButton
 		if (
 			event.window_id == get_window().get_window_id() and
 			not get_global_rect().has_point(event.global_position)
 		):
 			selected_notes.clear()
+
+	if event.is_action_released(&"chart_place_note"):
+		click_start = Vector2.INF
+		click_closest = null
 
 	var step_multiplier := 1.0
 	if Input.is_action_pressed(&"shift"):
@@ -63,45 +72,101 @@ func _input(event: InputEvent) -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
-	if (
-		event.is_action_pressed(&"chart_remove_note") or
-		(event is InputEventMouseMotion and Input.is_action_pressed(&"chart_remove_note"))
-	):
-		var closest := get_my_current_note()
-		if closest:
-			target.notes.erase(closest)
-			target.sort_notes()
+	if event is InputEventMouseMotion and Input.is_action_pressed(&"chart_place_note") and click_start != Vector2.INF:
+		var cur_pos := get_local_mouse_position()
+		var closest := get_the_fucking_unsnapped_note()
 
-	if event.is_action_pressed(&"chart_place_note") and target:
-		var closest := get_my_current_note()
-		if closest:
-			if not Input.is_action_pressed(&"shift"):
-				selected_notes.clear()
-
-			selected_notes.push_back(closest)
-		else:
-			selected_notes.clear()
-
+		# random pixel value idgaf rn :33333
+		if (cur_pos - click_start).abs().length() > 20 and (selected_notes.has(closest) or not closest) and not moving_fag:
+			moving_fag = true
+			allow_select_note = false
+		if moving_fag and click_closest != null:
+			# calculate snapped of starting click to current mouse pos
 			var draw_info := get_draw_info()
 			var grid_size: float = draw_info[&"grid_size"]
 			var note_column_offset: int = draw_info[&"note_column_offset"]
 			var mouse := get_snapped_mouse_position(grid_size, Vector2(1.0, snapping_value))
 			var grid_position := mouse / grid_size
 			var step := Conductor.step + note_column_offset + grid_position.y
-			target_index = 0
 
-			if step < -0.1:
+			target_index = 0
+			step = maxf(step, 0) # just in case :smile:
+
+			var offset := step - click_closest.step
+			for note: NoteData in selected_notes:
+				note.step = maxf(note.step + offset, 0)
+				note.time = Conductor.get_time_at_step(note.step, Conductor.timing_changes)
+				NoteData.set_timings(note, Conductor.timing_changes)
+
+			target.sort_notes()
+		return
+
+	if (
+		event.is_action_pressed(&"chart_remove_note") or
+		(event is InputEventMouseMotion and Input.is_action_pressed(&"chart_remove_note"))
+	):
+		var closest := get_the_fucking_unsnapped_note()
+		if closest:
+			target.notes.erase(closest)
+			target.sort_notes()
+
+	# when you click on nothing, immediately it places a note
+
+	# when you click on a note, it waits until you release to select it
+	# to allow moving instead (and if so, cancels the selection)
+
+	# when you click on a note with shift it instantly adds to selection
+
+	if event.is_action(&"chart_place_note") and target:
+		var closest := get_the_fucking_unsnapped_note()
+		if event.is_action_pressed(&"chart_place_note"):
+			click_start = get_local_mouse_position()
+
+		if event.is_action_released(&"chart_place_note"):
+			if allow_select_note and closest:
+				click_closest = closest
+				if not Input.is_action_pressed(&"shift"):
+					selected_notes.clear()
+					selected_notes.push_back(closest)
+			elif not closest:
+				click_closest = null
+
+			allow_select_note = true
+			moving_fag = false
+		else:
+			if not closest:
+				click_closest = null
+				selected_notes.clear()
+
+				var draw_info := get_draw_info()
+				var grid_size: float = draw_info[&"grid_size"]
+				var note_column_offset: int = draw_info[&"note_column_offset"]
+				var mouse := get_snapped_mouse_position(grid_size, Vector2(1.0, snapping_value))
+				var grid_position := mouse / grid_size
+				var step := Conductor.step + note_column_offset + grid_position.y
+
+				if step < -0.1:
+					return
+
+				target_index = 0
+				step = maxf(step, 0)
+
+				var note := NoteData.new()
+				note.time = Conductor.get_time_at_step(step, Conductor.timing_changes)
+				note.direction = int(grid_position.x)
+				NoteData.set_timings(note, Conductor.timing_changes)
+				target.add_note(note)
+				target.sort_notes()
+				selected_notes.push_back(note)
+				click_closest = note
 				return
 
-			step = maxf(step, 0)
+			var shift := Input.is_action_pressed(&"shift")
+			if shift and closest not in selected_notes:
+				selected_notes.push_back(closest)
 
-			var note := NoteData.new()
-			note.time = Conductor.get_time_at_step(step, Conductor.timing_changes)
-			note.direction = int(grid_position.x)
-			NoteData.set_timings(note, Conductor.timing_changes)
-			target.add_note(note)
-			target.sort_notes()
-			selected_notes.push_back(note)
+			if not click_closest:
+				click_closest = closest
 
 
 func get_my_current_note() -> NoteData:
@@ -119,6 +184,34 @@ func get_my_current_note() -> NoteData:
 
 	var notes := target.notes.filter(func(note_: NoteData) -> bool:
 		return absf(note_.step - snapped_step) <= 0.25
+	)
+
+	var closest: NoteData = null
+	for note: NoteData in notes:
+		if note.direction != int(grid_position.x):
+			continue
+
+		if (not closest) or absf(note.step - step) < absf(closest.step - step):
+			closest = note
+
+	return closest
+
+
+func get_the_fucking_unsnapped_note(mp: Vector2 = Vector2.INF) -> NoteData:
+	var draw_info := get_draw_info()
+	var grid_size: float = draw_info[&"grid_size"]
+	var note_column_offset: int = draw_info[&"note_column_offset"]
+	var snapped_mouse := get_grid_mouse_position(grid_size, mp)
+	snapped_mouse.x = int(snapped_mouse.x / grid_size)
+	var snapped_grid_position := snapped_mouse / grid_size
+	var snapped_step := Conductor.step + note_column_offset + snapped_grid_position.y
+
+	var mouse := get_grid_mouse_position(grid_size, mp)
+	var grid_position := mouse / grid_size
+	var step := Conductor.step + note_column_offset + grid_position.y
+
+	var notes := target.notes.filter(func(note_: NoteData) -> bool:
+		return absf(note_.step - snapped_step) < 0.5
 	)
 
 	var closest: NoteData = null
@@ -268,9 +361,11 @@ func get_fractional_offset(grid_size: float) -> float:
 	return -wrapf(Conductor.step, 0.0, 1.0) * grid_size
 
 
-func get_grid_mouse_position(grid_size: float) -> Vector2:
+func get_grid_mouse_position(grid_size: float, mp: Vector2 = Vector2.INF) -> Vector2:
 	var fractional_offset := get_fractional_offset(grid_size)
 	var mouse_position := get_local_mouse_position()
+	if mp != Vector2.INF:
+		mouse_position = mp
 	var grid_position := Vector2(
 		mouse_position.x / grid_size,
 		(mouse_position.y - fractional_offset - (grid_size / 2.0)) / grid_size,
@@ -324,29 +419,7 @@ func get_draw_info() -> Dictionary[StringName, Variant]:
 
 
 func update_mouse_state() -> void:
-	var draw_info := get_draw_info()
-	var grid_size: float = draw_info[&"grid_size"]
-	var note_column_offset: int = draw_info[&"note_column_offset"]
-	var snapped_mouse := get_grid_mouse_position(grid_size)
-	snapped_mouse.x = int(snapped_mouse.x / grid_size)
-	var snapped_grid_position := snapped_mouse / grid_size
-	var snapped_step := Conductor.step + note_column_offset + snapped_grid_position.y
-
-	var mouse := get_grid_mouse_position(grid_size)
-	var grid_position := mouse / grid_size
-	var step := Conductor.step + note_column_offset + grid_position.y
-
-	var notes := target.notes.filter(func(note_: NoteData) -> bool:
-		return absf(note_.step - snapped_step) < 0.5
-	)
-
-	var closest: NoteData = null
-	for note: NoteData in notes:
-		if note.direction != int(grid_position.x):
-			continue
-
-		if (not closest) or absf(note.step - step) < absf(closest.step - step):
-			closest = note
+	var closest := get_the_fucking_unsnapped_note()
 
 	var hovering: bool = false
 	if closest:

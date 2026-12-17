@@ -36,25 +36,49 @@ layout_mode = 2
 layout_mode = 2
 script = ExtResource("3_hpd6r")
 chart_editor = NodePath("../../..")
-chart = NodePath("Chart")
-songs = NodePath("Chart/Songs")
+chart = NodePath("File")
+songs = NodePath("File/Songs")
 
-[node name="Chart" type="PopupMenu" parent="RootPanel/VBoxContainer/MenuBar" unique_id=1972094823]
+[node name="File" type="PopupMenu" parent="RootPanel/VBoxContainer/MenuBar" unique_id=1972094823]
 transparent_bg = false
 size = Vector2i(100, 130)
 item_count = 5
 item_0/text = "New"
 item_0/id = 0
+item_0/disabled = true
 item_1/text = "Open"
 item_1/id = 1
 item_2/text = "Save"
 item_2/id = 2
+item_2/disabled = true
 item_3/text = "Save As"
 item_3/id = 3
+item_3/disabled = true
 item_4/text = "Close"
 item_4/id = 4
+item_4/disabled = true
 
-[node name="Songs" type="PopupMenu" parent="RootPanel/VBoxContainer/MenuBar/Chart" unique_id=104801923]
+[node name="Songs" type="PopupMenu" parent="RootPanel/VBoxContainer/MenuBar/File" unique_id=104801923]
+
+[node name="Edit" type="PopupMenu" parent="RootPanel/VBoxContainer/MenuBar" unique_id=1690856264]
+size = Vector2i(100, 130)
+item_count = 3
+item_0/text = "Undo"
+item_0/id = 0
+item_0/disabled = true
+item_1/text = "Redo"
+item_1/id = 1
+item_1/disabled = true
+item_2/text = "Edit Metadata"
+item_2/id = 2
+item_2/disabled = true
+
+[node name="Help" type="PopupMenu" parent="RootPanel/VBoxContainer/MenuBar" unique_id=684067590]
+size = Vector2i(100, 130)
+item_count = 1
+item_0/text = "Please god save me"
+item_0/id = 0
+item_0/disabled = true
 
 [node name="TopBar" type="PanelContainer" parent="RootPanel/VBoxContainer" unique_id=872245049]
 layout_mode = 2

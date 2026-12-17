@@ -239,8 +239,8 @@ func _on_note_hit(note_data: NoteData) -> void:
 		return
 
 	if note_data.length <= 0.0:
+		receptor.notes.erase(note_node)
 		note_node.queue_free()
-		receptor.notes.remove_at(0)
 		return
 
 	var time := parent.get_time()
