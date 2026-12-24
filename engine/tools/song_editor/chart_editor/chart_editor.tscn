@@ -1,0 +1,452 @@
+[gd_scene format=3 uid="uid://bpp8oi66lun3s"]
+
+[ext_resource type="Theme" uid="uid://6rs8qxcigfgu" path="res://engine/tools/tools_theme.tres" id="1_d6mib"]
+[ext_resource type="Script" uid="uid://bx3u653iyy7ik" path="res://engine/tools/song_editor/chart_editor/chart_editor.gd" id="2_r008n"]
+[ext_resource type="Script" uid="uid://b2nvk63wwnafv" path="res://engine/tools/song_editor/chart_editor/new_chart_window.gd" id="3_88tan"]
+[ext_resource type="Script" uid="uid://wplptx8tu5uf" path="res://engine/tools/song_editor/chart_editor/time_label.gd" id="3_d6mib"]
+[ext_resource type="Script" uid="uid://cmyp4q2ky68gd" path="res://engine/tools/song_editor/chart_editor/menu_bar.gd" id="3_hpd6r"]
+[ext_resource type="Script" uid="uid://cxmcjcv8i7xlo" path="res://engine/tools/song_editor/chart_editor/song_label.gd" id="3_r008n"]
+[ext_resource type="Texture2D" uid="uid://dp1ove425iwyu" path="res://engine/tools/folder_icon.svg" id="4_03s6l"]
+[ext_resource type="Script" uid="uid://dk8xcfgx1x0t8" path="res://engine/tools/song_editor/chart_editor/edit_chart_metadata_window.gd" id="5_i8gh0"]
+[ext_resource type="Script" uid="uid://caq5rotwhgw1a" path="res://engine/tools/song_editor/chart_editor/note_snap_option.gd" id="6_2x6jg"]
+[ext_resource type="Script" uid="uid://dlqfkp1j8mxhu" path="res://engine/tools/song_editor/chart_editor/sound_settings_window.gd" id="6_rl0o1"]
+[ext_resource type="Texture2D" uid="uid://b3ac3wi373b11" path="res://transgender_flag.svg" id="9_oa1xj"]
+[ext_resource type="Script" uid="uid://dk4levnj7ihug" path="res://engine/common/transgender_flag.gd" id="10_oa1xj"]
+
+[node name="ChartEditor" type="Control" unique_id=1465464071 node_paths=PackedStringArray("song_player", "strumlines", "note_snap_option", "songs_folder_dialog", "new_window", "edit_chart_metadata_window", "sound_settings_window", "file", "edit", "view")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_d6mib")
+script = ExtResource("2_r008n")
+song_player = NodePath("SongPlayer")
+strumlines = NodePath("RootPanel/VBoxContainer/TheGrid/Strumlines")
+note_snap_option = NodePath("RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer/NoteSnapOption")
+songs_folder_dialog = NodePath("SongsFolderDialog")
+new_window = NodePath("NewChartWindow")
+edit_chart_metadata_window = NodePath("EditChartMetadataWindow")
+sound_settings_window = NodePath("SoundSettingsWindow")
+file = NodePath("RootPanel/VBoxContainer/MenuBar/File")
+edit = NodePath("RootPanel/VBoxContainer/MenuBar/Edit")
+view = NodePath("RootPanel/VBoxContainer/MenuBar/View")
+
+[node name="SongPlayer" type="AudioStreamPlayer" parent="." unique_id=1218513608]
+
+[node name="SongsFolderDialog" type="FileDialog" parent="." unique_id=138385978]
+initial_position = 1
+file_mode = 2
+use_native_dialog = true
+
+[node name="NewChartWindow" type="Window" parent="." unique_id=22839857 node_paths=PackedStringArray("chart_editor", "songs_folder_line", "song_name_edit", "difficulty_name_edit", "bpm_box", "scroll_speed_box", "create_button")]
+oversampling_override = 1.0
+title = "New Chart"
+initial_position = 1
+size = Vector2i(480, 320)
+visible = false
+theme = ExtResource("1_d6mib")
+script = ExtResource("3_88tan")
+chart_editor = NodePath("..")
+songs_folder_line = NodePath("RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer4/SongsFolderLine")
+song_name_edit = NodePath("RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer/SongNameEdit")
+difficulty_name_edit = NodePath("RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer2/DifficultyNameEdit")
+bpm_box = NodePath("RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer6/BPMBox")
+scroll_speed_box = NodePath("RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer5/ScrollSpeedBox")
+create_button = NodePath("RootPanel/VBoxContainer/MarginContainer/HBoxContainer3/CreateButton")
+
+[node name="RootPanel" type="PanelContainer" parent="NewChartWindow" unique_id=1157908181]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NewChartWindow/RootPanel" unique_id=1660777979]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="NewChartWindow/RootPanel/VBoxContainer" unique_id=1655118858]
+layout_mode = 2
+size_flags_vertical = 19
+
+[node name="MarginContainer" type="MarginContainer" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer" unique_id=176312644]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer" unique_id=197086053]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=198440724]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=197053846]
+layout_mode = 2
+text = "Songs Folder"
+
+[node name="SongsFolderLine" type="LineEdit" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1634791205]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "res://mods/funkin/songs/"
+editable = false
+
+[node name="ChangeSongsFolder" type="Button" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=2054431543]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+icon = ExtResource("4_03s6l")
+icon_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=62508533]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1786025370]
+layout_mode = 2
+text = "Song Name"
+
+[node name="SongNameEdit" type="LineEdit" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=342380955]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Folder name like lowercase 'dad_battle'"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=12448563]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2099927845]
+layout_mode = 2
+text = "Difficulty"
+
+[node name="DifficultyNameEdit" type="LineEdit" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=788763566]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "File name like the lowercase 'hard'"
+
+[node name="HBoxContainer6" type="HBoxContainer" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=765656034]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer6" unique_id=1280893177]
+layout_mode = 2
+text = "Initial BPM"
+
+[node name="BPMBox" type="SpinBox" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer6" unique_id=154877123]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.1
+max_value = 999.99
+step = 0.01
+value = 100.0
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1099804400]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=661839291]
+layout_mode = 2
+text = "Scroll Speed"
+
+[node name="ScrollSpeedBox" type="SpinBox" parent="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=1422905292]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.1
+max_value = 10.0
+step = 0.01
+value = 2.6
+
+[node name="MarginContainer" type="MarginContainer" parent="NewChartWindow/RootPanel/VBoxContainer" unique_id=2052622566]
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="NewChartWindow/RootPanel/VBoxContainer/MarginContainer" unique_id=1635045993]
+layout_mode = 2
+size_flags_vertical = 10
+alignment = 1
+
+[node name="CreateButton" type="Button" parent="NewChartWindow/RootPanel/VBoxContainer/MarginContainer/HBoxContainer3" unique_id=1009572536]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+disabled = true
+text = "Create"
+
+[node name="CancelButton" type="Button" parent="NewChartWindow/RootPanel/VBoxContainer/MarginContainer/HBoxContainer3" unique_id=1460968659]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "Cancel"
+
+[node name="EditChartMetadataWindow" type="Window" parent="." unique_id=1808123441 node_paths=PackedStringArray("chart_editor", "scroll_speed_box", "bpm_box")]
+oversampling_override = 1.0
+title = "Edit Chart Metadata"
+initial_position = 1
+size = Vector2i(320, 320)
+visible = false
+theme = ExtResource("1_d6mib")
+script = ExtResource("5_i8gh0")
+chart_editor = NodePath("..")
+scroll_speed_box = NodePath("RootPanel/MarginContainer/VBoxContainer/HBoxContainer/ScrollSpeedBox")
+bpm_box = NodePath("RootPanel/MarginContainer/VBoxContainer/HBoxContainer2/BPMBox")
+
+[node name="RootPanel" type="PanelContainer" parent="EditChartMetadataWindow" unique_id=25178923]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="EditChartMetadataWindow/RootPanel" unique_id=707841429]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EditChartMetadataWindow/RootPanel/MarginContainer" unique_id=2112093054]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EditChartMetadataWindow/RootPanel/MarginContainer/VBoxContainer" unique_id=1761749989]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="EditChartMetadataWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1636009417]
+layout_mode = 2
+text = "Scroll Speed"
+
+[node name="ScrollSpeedBox" type="SpinBox" parent="EditChartMetadataWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=684412760]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.1
+max_value = 10.0
+step = 0.01
+value = 2.6
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="EditChartMetadataWindow/RootPanel/MarginContainer/VBoxContainer" unique_id=428020848]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="EditChartMetadataWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=897918187]
+layout_mode = 2
+text = "Initial BPM"
+
+[node name="BPMBox" type="SpinBox" parent="EditChartMetadataWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1812712074]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.1
+max_value = 999.9
+step = 0.01
+value = 100.0
+suffix = "BPM"
+
+[node name="SaveButton" type="Button" parent="EditChartMetadataWindow/RootPanel/MarginContainer/VBoxContainer" unique_id=1152367799]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "Save"
+
+[node name="SoundSettingsWindow" type="Window" parent="." unique_id=193397482 node_paths=PackedStringArray("chart_editor", "song_volume_slider", "hitsound_volume_slider")]
+oversampling_override = 1.0
+title = "Sound Settings"
+initial_position = 1
+size = Vector2i(320, 320)
+visible = false
+theme = ExtResource("1_d6mib")
+script = ExtResource("6_rl0o1")
+chart_editor = NodePath("..")
+song_volume_slider = NodePath("RootPanel/MarginContainer/VBoxContainer/HBoxContainer/SongVolumeSlider")
+hitsound_volume_slider = NodePath("RootPanel/MarginContainer/VBoxContainer/HBoxContainer2/HitsoundVolumeSlider")
+
+[node name="RootPanel" type="PanelContainer" parent="SoundSettingsWindow" unique_id=878069996]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="SoundSettingsWindow/RootPanel" unique_id=574944043]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SoundSettingsWindow/RootPanel/MarginContainer" unique_id=1832754266]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SoundSettingsWindow/RootPanel/MarginContainer/VBoxContainer" unique_id=134394087]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SoundSettingsWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1191142274]
+layout_mode = 2
+text = "Song Volume"
+
+[node name="SongVolumeSlider" type="HSlider" parent="SoundSettingsWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=363184456]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 100.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="SoundSettingsWindow/RootPanel/MarginContainer/VBoxContainer" unique_id=1195432233]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SoundSettingsWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1337406552]
+layout_mode = 2
+text = "Hitsound Volume"
+
+[node name="HitsoundVolumeSlider" type="HSlider" parent="SoundSettingsWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1876223282]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 100.0
+
+[node name="SaveButton" type="Button" parent="SoundSettingsWindow/RootPanel/MarginContainer/VBoxContainer" unique_id=1148122233]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "Save"
+
+[node name="RootPanel" type="PanelContainer" parent="." unique_id=1574638739]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RootPanel" unique_id=1221809522]
+layout_mode = 2
+
+[node name="MenuBar" type="MenuBar" parent="RootPanel/VBoxContainer" unique_id=586916533 node_paths=PackedStringArray("chart_editor", "chart", "songs")]
+layout_mode = 2
+script = ExtResource("3_hpd6r")
+chart_editor = NodePath("../../..")
+chart = NodePath("File")
+songs = NodePath("File/Songs")
+
+[node name="File" type="PopupMenu" parent="RootPanel/VBoxContainer/MenuBar" unique_id=1972094823]
+transparent_bg = false
+size = Vector2i(100, 130)
+item_count = 6
+item_0/text = "New"
+item_0/id = 0
+item_1/text = "Open"
+item_1/id = 1
+item_2/text = "Save"
+item_2/id = 2
+item_3/text = "Save As"
+item_3/id = 3
+item_3/disabled = true
+item_4/text = "Set Songs Folder"
+item_4/id = 5
+item_5/text = "Close"
+item_5/id = 4
+
+[node name="Songs" type="PopupMenu" parent="RootPanel/VBoxContainer/MenuBar/File" unique_id=104801923]
+
+[node name="Edit" type="PopupMenu" parent="RootPanel/VBoxContainer/MenuBar" unique_id=1690856264]
+size = Vector2i(100, 130)
+item_count = 3
+item_0/text = "Undo"
+item_0/id = 0
+item_0/disabled = true
+item_1/text = "Redo"
+item_1/id = 1
+item_1/disabled = true
+item_2/text = "Edit Chart Metadata"
+item_2/id = 2
+
+[node name="View" type="PopupMenu" parent="RootPanel/VBoxContainer/MenuBar" unique_id=75901015]
+size = Vector2i(100, 130)
+item_count = 2
+item_0/text = "Hitsounds"
+item_0/checkable = 1
+item_0/id = 0
+item_1/text = "Sound Settings"
+item_1/id = 1
+
+[node name="Help" type="PopupMenu" parent="RootPanel/VBoxContainer/MenuBar" unique_id=684067590]
+size = Vector2i(100, 130)
+item_count = 1
+item_0/text = "Please god save me"
+item_0/id = 0
+item_0/disabled = true
+
+[node name="TopBar" type="PanelContainer" parent="RootPanel/VBoxContainer" unique_id=872245049]
+layout_mode = 2
+theme_type_variation = &"InnerPanel"
+
+[node name="MarginContainer" type="MarginContainer" parent="RootPanel/VBoxContainer/TopBar" unique_id=257034833]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RootPanel/VBoxContainer/TopBar/MarginContainer" unique_id=1406966081]
+layout_mode = 2
+
+[node name="SongLabel" type="Label" parent="RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer" unique_id=1743274103 node_paths=PackedStringArray("chart_editor")]
+layout_mode = 2
+mouse_filter = 1
+text = "Hi - Difficulty"
+script = ExtResource("3_r008n")
+chart_editor = NodePath("../../../../../..")
+
+[node name="VSeparator" type="VSeparator" parent="RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer" unique_id=2116253178]
+layout_mode = 2
+
+[node name="TimeLabel" type="Label" parent="RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer" unique_id=1824132050]
+layout_mode = 2
+script = ExtResource("3_d6mib")
+
+[node name="VSeparator2" type="VSeparator" parent="RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer" unique_id=1730710899]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="NoteSnapOption" type="OptionButton" parent="RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer" unique_id=1586378756]
+layout_mode = 2
+focus_mode = 0
+selected = 0
+item_count = 6
+popup/item_0/text = "16"
+popup/item_0/id = 0
+popup/item_1/text = "24"
+popup/item_1/id = 4
+popup/item_2/text = "32"
+popup/item_2/id = 1
+popup/item_3/text = "48"
+popup/item_3/id = 5
+popup/item_4/text = "64"
+popup/item_4/id = 2
+popup/item_5/text = "512"
+popup/item_5/id = 3
+script = ExtResource("6_2x6jg")
+
+[node name="TheGrid" type="PanelContainer" parent="RootPanel/VBoxContainer" unique_id=603021206]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Strumlines" type="HBoxContainer" parent="RootPanel/VBoxContainer/TheGrid" unique_id=173867271]
+layout_mode = 2
+alignment = 1
+
+[node name="WokeMob" type="TextureRect" parent="." unique_id=286267499]
+modulate = Color(1, 1, 1, 0.1)
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_oa1xj")
+expand_mode = 1
+script = ExtResource("10_oa1xj")
+
+[connection signal="chart_loaded" from="." to="EditChartMetadataWindow" method="_on_chart_editor_chart_loaded"]
+[connection signal="snap_changed" from="." to="RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer/NoteSnapOption" method="_on_chart_editor_snap_changed" flags=6]
+[connection signal="songs_folder_changed" from="." to="NewChartWindow" method="_on_chart_editor_songs_folder_changed"]
+[connection signal="dir_selected" from="SongsFolderDialog" to="." method="_on_songs_folder_dialog_dir_selected"]
+[connection signal="close_requested" from="NewChartWindow" to="NewChartWindow" method="_on_close_requested"]
+[connection signal="pressed" from="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer4/ChangeSongsFolder" to="SongsFolderDialog" method="popup_centered"]
+[connection signal="text_changed" from="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer/SongNameEdit" to="NewChartWindow" method="_on_song_name_edit_text_changed"]
+[connection signal="text_changed" from="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer2/DifficultyNameEdit" to="NewChartWindow" method="_on_difficulty_name_edit_text_changed"]
+[connection signal="value_changed" from="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer6/BPMBox" to="NewChartWindow" method="_on_bpm_box_value_changed"]
+[connection signal="value_changed" from="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer5/ScrollSpeedBox" to="NewChartWindow" method="_on_scroll_speed_box_value_changed"]
+[connection signal="pressed" from="NewChartWindow/RootPanel/VBoxContainer/MarginContainer/HBoxContainer3/CreateButton" to="NewChartWindow" method="_on_create_button_pressed"]
+[connection signal="pressed" from="NewChartWindow/RootPanel/VBoxContainer/MarginContainer/HBoxContainer3/CancelButton" to="NewChartWindow" method="_on_cancel_button_pressed"]
+[connection signal="close_requested" from="EditChartMetadataWindow" to="EditChartMetadataWindow" method="_on_close_requested"]
+[connection signal="value_changed" from="EditChartMetadataWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer/ScrollSpeedBox" to="EditChartMetadataWindow" method="_on_scroll_speed_box_value_changed"]
+[connection signal="value_changed" from="EditChartMetadataWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer2/BPMBox" to="EditChartMetadataWindow" method="_on_bpm_box_value_changed"]
+[connection signal="pressed" from="EditChartMetadataWindow/RootPanel/MarginContainer/VBoxContainer/SaveButton" to="EditChartMetadataWindow" method="_on_save_button_pressed"]
+[connection signal="close_requested" from="SoundSettingsWindow" to="SoundSettingsWindow" method="_on_close_requested"]
+[connection signal="value_changed" from="SoundSettingsWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer/SongVolumeSlider" to="SoundSettingsWindow" method="_on_song_volume_slider_value_changed"]
+[connection signal="value_changed" from="SoundSettingsWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer2/HitsoundVolumeSlider" to="SoundSettingsWindow" method="_on_hitsound_volume_slider_value_changed"]
+[connection signal="pressed" from="SoundSettingsWindow/RootPanel/MarginContainer/VBoxContainer/SaveButton" to="SoundSettingsWindow" method="_on_save_button_pressed"]
+[connection signal="index_pressed" from="RootPanel/VBoxContainer/MenuBar/File" to="." method="_on_file_index_pressed"]
+[connection signal="index_pressed" from="RootPanel/VBoxContainer/MenuBar/Edit" to="." method="_on_edit_index_pressed"]
+[connection signal="index_pressed" from="RootPanel/VBoxContainer/MenuBar/View" to="." method="_on_view_index_pressed"]
+[connection signal="item_selected" from="RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer/NoteSnapOption" to="." method="_on_note_snap_option_selected"]

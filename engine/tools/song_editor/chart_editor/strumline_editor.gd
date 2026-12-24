@@ -1,6 +1,10 @@
 extends PanelContainer
 
 
+signal moved_left
+signal moved_right
+
+@export var chart_editor: Control
 @export var key_label: Label
 
 @export var color_1 := Color.GRAY
@@ -8,6 +12,10 @@ extends PanelContainer
 
 @export var note_directions: Array[StringName] = [&"left", &"down", &"up", &"right"]
 @export var note_frames: SpriteFrames = null
+
+@export var move_left: Button
+@export var move_right: Button
+@export var hitsound: AudioStreamPlayer
 
 var target: Strumline
 var target_key: StringName
@@ -20,6 +28,9 @@ var click_start := Vector2.INF
 var click_closest: NoteData
 var moving_fag := false
 var allow_select_note := true
+var hitsound_index: int = -1
+var last_hitsound_index: int = -1
+var mouse_position: Vector2
 
 
 func _ready() -> void:
@@ -33,10 +44,45 @@ func _ready() -> void:
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 
+	move_left.pressed.connect(func() -> void:
+		if get_index() == 0:
+			return
+
+		get_parent().move_child.call_deferred(self, get_index() - 1)
+		moved_left.emit.call_deferred()
+	)
+
+	move_right.pressed.connect(func() -> void:
+		get_parent().move_child.call_deferred(self, get_index() + 1)
+		moved_right.emit.call_deferred()
+	)
+
+	_on_hitsound_volume_changed()
+
 
 func _process(_delta: float) -> void:
+	mouse_position = get_local_mouse_position()
 	queue_redraw()
 	update_mouse_state()
+
+	if hitsound.volume_linear == 0.0:
+		return
+
+	hitsound_index = -1
+
+	if not target.notes.is_empty():
+		for index: int in range(maxi(target_index - 1, 0), target.notes.size()):
+			var note := target.notes[index]
+			if Conductor.time > note.time:
+				hitsound_index = index
+			else:
+				break
+
+	if hitsound_index != last_hitsound_index:
+		if Conductor.active and last_hitsound_index < hitsound_index:
+			hitsound.play()
+
+		last_hitsound_index = hitsound_index
 
 
 func _input(event: InputEvent) -> void:
@@ -73,11 +119,10 @@ func _input(event: InputEvent) -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.is_action_pressed(&"chart_place_note") and click_start != Vector2.INF:
-		var cur_pos := get_local_mouse_position()
 		var closest := get_the_fucking_unsnapped_note()
 
 		# random pixel value idgaf rn :33333
-		if (cur_pos - click_start).abs().length() > 20 and (selected_notes.has(closest) or not closest) and not moving_fag:
+		if (mouse_position - click_start).abs().length() > 20 and (selected_notes.has(closest) or not closest) and not moving_fag:
 			moving_fag = true
 			allow_select_note = false
 		if moving_fag and click_closest != null:
@@ -209,13 +254,20 @@ func get_the_fucking_unsnapped_note(mp: Vector2 = Vector2.INF) -> NoteData:
 	var mouse := get_grid_mouse_position(grid_size, mp)
 	var grid_position := mouse / grid_size
 	var step := Conductor.step + note_column_offset + grid_position.y
+	var found: Array[NoteData] = []
 
-	var notes := target.notes.filter(func(note_: NoteData) -> bool:
-		return absf(note_.step - snapped_step) < 0.5
-	)
+	for index: int in range(target_index, target.notes.size()):
+		var note_ := target.notes[index]
+		var met_condition := absf(note_.step - snapped_step) < 0.5
+		if met_condition:
+			found.push_back(note_)
+			continue
+
+		if (not found.is_empty()) and not met_condition:
+			break
 
 	var closest: NoteData = null
-	for note: NoteData in notes:
+	for note: NoteData in found:
 		if note.direction != int(grid_position.x):
 			continue
 
@@ -363,7 +415,6 @@ func get_fractional_offset(grid_size: float) -> float:
 
 func get_grid_mouse_position(grid_size: float, mp: Vector2 = Vector2.INF) -> Vector2:
 	var fractional_offset := get_fractional_offset(grid_size)
-	var mouse_position := get_local_mouse_position()
 	if mp != Vector2.INF:
 		mouse_position = mp
 	var grid_position := Vector2(
@@ -378,7 +429,6 @@ func get_snapped_mouse_position(grid_size: float, snap: Vector2 = Vector2.ONE) -
 		#Vector2i(get_grid_mouse_position(grid_size) / (grid_size * snap))
 	#) * (grid_size * snap)
 	var fractional_offset := get_fractional_offset(grid_size)
-	var mouse_position := get_local_mouse_position()
 	var grid_position := Vector2(
 		mouse_position.x,
 		mouse_position.y - fractional_offset,
@@ -419,8 +469,10 @@ func get_draw_info() -> Dictionary[StringName, Variant]:
 
 
 func update_mouse_state() -> void:
-	var closest := get_the_fucking_unsnapped_note()
+	if not get_global_rect().has_point(get_global_mouse_position()):
+		return
 
+	var closest := get_the_fucking_unsnapped_note()
 	var hovering: bool = false
 	if closest:
 		hovering = true
@@ -448,3 +500,11 @@ func update_mouse_state() -> void:
 
 func _on_snap_changed(value: float) -> void:
 	snapping_value = value
+
+
+func _on_hitsounds_changed(_value: bool) -> void:
+	hitsound.volume_linear = chart_editor.hitsound_volume if chart_editor.hitsounds else 0.0
+
+
+func _on_hitsound_volume_changed() -> void:
+	hitsound.volume_linear = chart_editor.hitsound_volume if chart_editor.hitsounds else 0.0

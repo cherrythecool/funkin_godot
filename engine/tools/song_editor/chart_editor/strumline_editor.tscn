@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cqfutljqtrg70"]
+
+[ext_resource type="Script" uid="uid://c2167dyw3u3ad" path="res://engine/tools/song_editor/chart_editor/strumline_editor.gd" id="1_6lokc"]
+[ext_resource type="Texture2D" uid="uid://cnlljfij0kogm" path="res://engine/tools/arrow_left.svg" id="2_64qws"]
+[ext_resource type="AudioStream" uid="uid://bv1ag7ju8iljc" path="res://engine/tools/song_editor/chart_editor/osu_hitsound.wav" id="2_m8nrt"]
+[ext_resource type="Script" uid="uid://cfciepj21s1yu" path="res://engine/tools/song_editor/chart_editor/key_label.gd" id="2_qjyff"]
+[ext_resource type="Texture2D" uid="uid://bgp8r40iulq8w" path="res://engine/tools/arrow_right.svg" id="4_m8nrt"]
+
+[node name="Strumline" type="PanelContainer" unique_id=1795869008 node_paths=PackedStringArray("key_label", "move_left", "move_right", "hitsound")]
+custom_minimum_size = Vector2(192, 0)
+clip_contents = true
+size_flags_horizontal = 0
+theme_type_variation = &"InnerPanel"
+script = ExtResource("1_6lokc")
+key_label = NodePath("Items/KeyLabel")
+move_left = NodePath("Items/AspectRatioContainer/MoveLeft")
+move_right = NodePath("Items/AspectRatioContainer2/MoveRight")
+hitsound = NodePath("Hitsound")
+
+[node name="Hitsound" type="AudioStreamPlayer" parent="." unique_id=201268101]
+stream = ExtResource("2_m8nrt")
+volume_db = -12.0
+max_polyphony = 4
+bus = &"SFX"
+
+[node name="Items" type="HBoxContainer" parent="." unique_id=478296103]
+layout_mode = 2
+size_flags_vertical = 0
+alignment = 1
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Items" unique_id=1730396389]
+layout_mode = 2
+size_flags_horizontal = 2
+stretch_mode = 1
+
+[node name="MoveLeft" type="Button" parent="Items/AspectRatioContainer" unique_id=629962376]
+layout_mode = 2
+icon = ExtResource("2_64qws")
+icon_alignment = 1
+
+[node name="KeyLabel" type="Label" parent="Items" unique_id=1461454363]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 1
+theme_type_variation = &"LabelPill"
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_qjyff")
+
+[node name="AspectRatioContainer2" type="AspectRatioContainer" parent="Items" unique_id=1952983798]
+layout_mode = 2
+size_flags_horizontal = 10
+stretch_mode = 1
+
+[node name="MoveRight" type="Button" parent="Items/AspectRatioContainer2" unique_id=1427314583]
+layout_mode = 2
+icon = ExtResource("4_m8nrt")
+icon_alignment = 1

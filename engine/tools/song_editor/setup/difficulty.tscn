@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://u8lay6p5d7dw"]
+
+[ext_resource type="Texture2D" uid="uid://dtqp0xb25d1rs" path="res://engine/tools/remove_icon.svg" id="1_ratxw"]
+
+[node name="Difficulty" type="HBoxContainer" unique_id=1524514513]
+
+[node name="FileName" type="LineEdit" parent="." unique_id=199021711]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+placeholder_text = "Diff Name"
+
+[node name="RemoveButton" type="Button" parent="." unique_id=2136814319]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_override_constants/align_to_largest_stylebox = 1
+icon = ExtResource("1_ratxw")
+icon_alignment = 1

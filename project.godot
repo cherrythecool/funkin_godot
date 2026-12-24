@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Friday Night Funkin'"
 config/description="Friday Night Funkin' remade in Godot for extensibility, usability, and performance."
-config/version="3.1.0-dev"
+config/version="3.0.1-beta"
 config/tags=PackedStringArray("2d")
 run/main_scene="uid://bwcdjku7iww5m"
 config/quit_on_go_back=false
@@ -162,23 +162,6 @@ ui_cancel={
 "meta_pressed": false,
 "pressed": false,
 "keycode": 4194305,
-"physical_keycode": 0,
-"key_label": 0,
-"unicode": 0,
-"location": 0,
-"echo": false,
-"script": null
-), Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 4194308,
 "physical_keycode": 0,
 "key_label": 0,
 "unicode": 0,

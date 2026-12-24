@@ -1,5 +1,5 @@
 class_name NoteData
-extends RefCounted
+extends Resource
 
 
 enum NoteState {

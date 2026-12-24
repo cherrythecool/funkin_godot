@@ -1,13 +1,15 @@
 class_name Strumline
-extends RefCounted
+extends Resource
 
 
-var notes: Array[NoteData] = []
-var note_types: Array[StringName] = []
+@export var notes: Array[NoteData] = []
+@export var note_types: Array[StringName] = []
 
-var key_count: int = 4
-var override_scroll_speed := false
-var scroll_speed := 1.0
+@export var key_count: int = 4
+@export var override_scroll_speed := false
+@export var scroll_speed := 1.0
+
+@export var editor_index: int = 0
 
 
 func sort_notes() -> void:

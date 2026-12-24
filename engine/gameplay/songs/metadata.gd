@@ -8,7 +8,7 @@ extends Resource
 @export var icon: HealthIcon = null
 
 @export_group("Difficulties")
-@export var difficulties: PackedStringArray = [
+@export var difficulties: Array[String] = [
 	"easy", "normal", "hard",
 ]
 @export var difficulty_song_overrides: Dictionary[String, StringName] = {}

@@ -1,11 +1,11 @@
 class_name Chart
-extends RefCounted
+extends Resource
 
 
-var strumlines: Dictionary[StringName, Strumline] = {}
-var events: Array[EventData] = []
-var timing_changes: Array[TimingChange] = []
-var scroll_speed: float = 1.0
+@export var strumlines: Dictionary[StringName, Strumline] = {}
+@export var events: Array[EventData] = []
+@export var timing_changes: Array[TimingChange] = []
+@export var scroll_speed: float = 1.0
 
 
 static func sort_by_time(a: Variant, b: Variant) -> bool:
@@ -26,7 +26,9 @@ static func sort_events(a: EventData, b: EventData) -> bool:
 static func load_chart(song_folder: String, difficulty: StringName) -> Chart:
 	difficulty = difficulty.to_lower()
 
-	if VSliceChart.is_vslice(song_folder, difficulty):
+	if ResourceLoader.exists("%s/charts/%s.tres" % [song_folder, difficulty], "Chart"):
+		return load("%s/charts/%s.tres" % [song_folder, difficulty])
+	elif VSliceChart.is_vslice(song_folder, difficulty):
 		return VSliceChart.load_vslice(song_folder, difficulty)
 	elif LegacyFunkinChart.is_legacy(song_folder, difficulty):
 		return LegacyFunkinChart.load_legacy(song_folder, difficulty)
@@ -43,8 +45,13 @@ static func failed_load(song_folder: String, difficulty: StringName) -> Chart:
 
 func _init() -> void:
 	strumlines[&"player"] = Strumline.new()
+	strumlines[&"player"].editor_index = -3
+
 	strumlines[&"opponent"] = Strumline.new()
+	strumlines[&"opponent"].editor_index = -2
+
 	strumlines[&"spectator"] = Strumline.new()
+	strumlines[&"spectator"].editor_index = -1
 
 
 func sort() -> void:
@@ -108,3 +115,11 @@ func set_timings() -> void:
 	for strumline: Strumline in strumlines.values():
 		for note: NoteData in strumline.notes:
 			NoteData.set_timings(note, timing_changes)
+
+
+func prepare_for_save() -> void:
+	remove_stacked_notes()
+	generate_default_events()
+	snap_starting_events()
+	sort()
+	set_timings()

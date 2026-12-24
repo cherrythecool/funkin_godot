@@ -2,17 +2,75 @@
 
 [ext_resource type="FontFile" uid="uid://cuh8h453towpc" path="res://engine/common/fonts/red_hat_mono.ttf" id="1_djrnc"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3crfu"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1953125, 0.1953125, 0.1953125, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ntfq"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.16796875, 0.16796875, 0.16796875, 0.61960787)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpd6r"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cux3s"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.078125, 0.078125, 0.078125, 0.5019608)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v7t1b"]
 bg_color = Color(0.23046875, 0.23046875, 0.23046875, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r008n"]
+content_margin_bottom = 4.0
 bg_color = Color(0.023529412, 0.023529412, 0.023529412, 0.6039216)
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 expand_margin_left = 4.0
 expand_margin_top = 4.0
 expand_margin_right = 4.0
-expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_isp1h"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.3)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mvk6j"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.5)
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0i2cg"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.234375, 0.234375, 0.234375, 0.5019608)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_djrnc"]
 bg_color = Color(0.34375, 0.34375, 0.34375, 1)
@@ -38,24 +96,6 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.28627452, 0.28627452, 0.28627452, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ntfq"]
-content_margin_left = 4.0
-content_margin_top = 2.0
-content_margin_bottom = 2.0
-bg_color = Color(0.16796875, 0.16796875, 0.16796875, 0.61960787)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpd6r"]
-content_margin_left = 4.0
-content_margin_top = 2.0
-content_margin_bottom = 2.0
-bg_color = Color(0, 0, 0, 0.5)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cux3s"]
-content_margin_left = 4.0
-content_margin_top = 2.0
-content_margin_bottom = 2.0
-bg_color = Color(0.078125, 0.078125, 0.078125, 0.5019608)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5f061"]
 bg_color = Color(0.13333334, 0.13333334, 0.13333334, 1)
 
@@ -72,11 +112,19 @@ bg_color = Color(0.14453125, 0.14453125, 0.14453125, 1)
 
 [resource]
 default_font = ExtResource("1_djrnc")
+Button/constants/align_to_largest_stylebox = 1
+Button/styles/disabled = SubResource("StyleBoxFlat_3crfu")
+Button/styles/hover = SubResource("StyleBoxFlat_0ntfq")
+Button/styles/normal = SubResource("StyleBoxFlat_hpd6r")
+Button/styles/pressed = SubResource("StyleBoxFlat_cux3s")
 HBoxContainer/constants/separation = 8
 InnerPanel/base_type = &"PanelContainer"
 InnerPanel/styles/panel = SubResource("StyleBoxFlat_v7t1b")
 LabelPill/base_type = &"Label"
 LabelPill/styles/normal = SubResource("StyleBoxFlat_r008n")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_isp1h")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_mvk6j")
+LineEdit/styles/read_only = SubResource("StyleBoxFlat_0i2cg")
 MarginContainer/constants/margin_bottom = 8
 MarginContainer/constants/margin_left = 8
 MarginContainer/constants/margin_right = 8

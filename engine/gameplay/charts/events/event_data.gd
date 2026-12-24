@@ -1,5 +1,5 @@
 class_name EventData
-extends RefCounted
+extends Resource
 
 
 @export var name: StringName = &"Event"

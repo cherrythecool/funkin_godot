@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bu44d2he2dxm3"]
 
 [ext_resource type="Script" uid="uid://dmoepm00llloi" path="res://engine/gameplay/characters/character.gd" id="1_qpuwd"]
-[ext_resource type="Resource" uid="uid://lbe7ubbkwdln" path="res://engine/gameplay/characters/bf/icon.tres" id="2_qibnw"]
+[ext_resource type="Resource" uid="uid://lbe7ubbkwdln" path="res://engine/gameplay/characters/bf/health_icon.tres" id="2_qibnw"]
 [ext_resource type="SpriteFrames" uid="uid://vwb0175wp7cl" path="res://engine/gameplay/characters/bf/sprites.res" id="4_n76qh"]
 
 [sub_resource type="Animation" id="Animation_bgpi6"]

@@ -2,15 +2,23 @@ extends MenuBar
 
 
 @export var chart_editor: Node
-@export_dir var songs_folder: String
 
 @export var chart: PopupMenu
 @export var songs: PopupMenu
 
+var songs_folder: String
+
 
 func _ready() -> void:
-	if chart_editor and songs_folder.is_empty():
+	update_songs_folder()
+	chart_editor.songs_folder_changed.connect(update_songs_folder)
+
+
+func update_songs_folder() -> void:
+	if chart_editor:
 		songs_folder = chart_editor.get(&"songs_folder")
+
+	songs.clear(true)
 
 	var list_entries := ResourceLoader.list_directory(songs_folder)
 	for entry: String in list_entries:

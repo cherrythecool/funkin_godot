@@ -11,7 +11,7 @@ func _enter_tree() -> void:
 	main_screen = load("res://addons/funkin_tools/main_screen.tscn").instantiate()
 	dock.add_child(main_screen)
 
-	dock.title = "Funkin' Tools"
+	dock.title = "Funkin' Sprite Importer"
 	dock.dock_icon = load("res://addons/funkin_tools/plugin_icon.svg")
 	dock.default_slot = EditorDock.DOCK_SLOT_MAIN_SCREEN
 	dock.available_layouts = EditorDock.DOCK_LAYOUT_ALL

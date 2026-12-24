@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dnyai2cvsji2t"]
+
+[ext_resource type="Theme" uid="uid://6rs8qxcigfgu" path="res://engine/tools/tools_theme.tres" id="1_uw6ru"]
+[ext_resource type="PackedScene" uid="uid://bvvslny5ikhal" path="res://engine/tools/song_editor/setup/setup.tscn" id="2_uik1o"]
+
+[node name="SongEditor" type="Control" unique_id=955268181]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_uw6ru")
+
+[node name="RootPanel" type="PanelContainer" parent="." unique_id=1215750871]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"InnerPanel"
+
+[node name="Tabs" type="TabContainer" parent="RootPanel" unique_id=363834991]
+layout_mode = 2
+current_tab = 0
+
+[node name="Setup" parent="RootPanel/Tabs" unique_id=900946536 instance=ExtResource("2_uik1o")]
+layout_mode = 2
+
+[node name="Chart" type="Control" parent="RootPanel/Tabs" unique_id=488899630]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Label" type="Label" parent="RootPanel/Tabs/Chart" unique_id=170906911]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "not yet im lazy"
+horizontal_alignment = 1
+vertical_alignment = 1

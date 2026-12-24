@@ -4,9 +4,9 @@ extends EventData
 
 
 func _init(
-	name_: StringName,
-	time_: float,
-	data_: Variant,
+	name_: StringName = &"oops",
+	time_: float = 0,
+	data_: Variant = [],
 ) -> void:
 	name = name_
 	time = time_

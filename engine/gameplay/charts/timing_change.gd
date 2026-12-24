@@ -1,5 +1,5 @@
 class_name TimingChange
-extends RefCounted
+extends Resource
 
 
 @export var time: float = 0.0
