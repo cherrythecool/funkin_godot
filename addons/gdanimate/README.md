@@ -1,4 +1,4 @@
-# <img src="animate_symbol_2d.png" alt="AnimateSymbol2D Node Icon" title="AnimateSymbol2D Node Icon" height=32> GDAnimate
+# GDAnimate
 
 A Godot plugin that adds the `AnimateSymbol2D` node, which lets you play back
 Flash / Adobe Animate symbols like an `AnimatedSprite2D`.
@@ -46,3 +46,4 @@ why your sprite is in the wrong place*** then make sure the symbol you currently
 the **main one of the atlas**, not blank. The blank symbol refers to the stage and accounts automatically
 for any stage transform that may have been applied. Previous versions of GDAnimate did not do this
 and used the symbol without that transform, so switching to the symbol directly should solve the issue.
+You also will need to disable the `centered` property for each `AnimateSymbol2D` since it is the new default.

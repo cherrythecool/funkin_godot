@@ -16,6 +16,8 @@ static var load_settings: Dictionary[StringName, Variant] = {
 
 static var instance: Game = null
 
+const CHART_EDITOR_PATH: String = "uid://dnyai2cvsji2t"
+
 @export var strumlines: Dictionary[StringName, StrumlineManager] = {
 	&"player": null,
 	&"opponent": null,
@@ -87,7 +89,7 @@ static func load_songs(
 	Game.load_settings[&"song_difficulty"] = difficulty.to_lower()
 	Game.load_settings[&"chart_keep"] = false
 
-	var playlist: Array[Dictionary] = Game.load_settings[&"playlist"]
+	var playlist: Array = Game.load_settings[&"playlist"]
 	playlist.clear()
 	playlist.append_array(songs)
 	playlist.remove_at(0)
@@ -209,6 +211,19 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if not OS.is_debug_build():
 		return
+
+	if event.is_action_pressed(&"chart_open_from_song"):
+		load_settings[&"playlist"] = []
+		load_settings[&"exit_scene_path"] = CHART_EDITOR_PATH
+
+		ChartEditor.song_name = load_settings[&"song_name"]
+		ChartEditor.difficulty = load_settings[&"song_difficulty"]
+		ChartEditor.songs_folder = load_settings[&"songs_folder"]
+		if ChartEditor.last_play_time == -1:
+			ChartEditor.last_play_time = maxf(Conductor.raw_time, 0.0)
+
+		SceneManager.transition_to_file(CHART_EDITOR_PATH)
+
 	if event.is_action_pressed(&"skip_time"):
 		skip_to(Conductor.raw_time + 10.0)
 

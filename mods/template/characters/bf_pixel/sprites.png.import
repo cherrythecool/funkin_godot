@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8ksqt03n66b1"
-path="res://.godot/imported/animate_symbol_2d.png-592de7b33cc8520e7fd37ec89d6a0d68.ctex"
+uid="uid://tor4e1aaf1wa"
+path="res://.godot/imported/sprites.png-0eb3c376af92b3e0b7ac1e72cd917858.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/gdanimate/animate_symbol_2d.png"
-dest_files=["res://.godot/imported/animate_symbol_2d.png-592de7b33cc8520e7fd37ec89d6a0d68.ctex"]
+source_file="res://mods/template/characters/bf_pixel/sprites.png"
+dest_files=["res://.godot/imported/sprites.png-0eb3c376af92b3e0b7ac1e72cd917858.ctex"]
 
 [params]
 

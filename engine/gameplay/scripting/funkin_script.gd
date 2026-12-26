@@ -64,6 +64,20 @@ var hud: Node:
 		else:
 			return null
 
+var player_strumline: Strumline2D:
+	get:
+		if hud and "player_strumline" in hud and hud.player_strumline is Strumline2D:
+			return hud.player_strumline
+		else:
+			return null
+
+var opponent_strumline: Strumline2D:
+	get:
+		if hud and "opponent_strumline" in hud and hud.opponent_strumline is Strumline2D:
+			return hud.opponent_strumline
+		else:
+			return null
+
 
 var asset_loader: AssetLoader
 var event_manager: EventManager
@@ -146,12 +160,11 @@ func _initialize_variables() -> void:
 			strumline.note_hit.connect(_on_note_hit.bind(strumline_id))
 			strumline.note_missed.connect(_on_note_missed.bind(strumline_id))
 
-	if hud:
-		if "player_renderer" in hud and hud.player_renderer is Strumline2D:
-			hud.player_renderer.note_spawned.connect(_on_note_spawned.bind(&"player"))
+	if player_strumline:
+		player_strumline.note_spawned.connect(_on_note_spawned.bind(&"player"))
 
-		if "opponent_renderer" in hud and hud.opponent_renderer is Strumline2D:
-			hud.opponent_renderer.note_spawned.connect(_on_note_spawned.bind(&"opponent"))
+	if opponent_strumline:
+		opponent_strumline.note_spawned.connect(_on_note_spawned.bind(&"opponent"))
 
 	event_manager = get_tree().get_first_node_in_group(&"EventManager")
 	if event_manager:

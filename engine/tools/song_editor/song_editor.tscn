@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://dnyai2cvsji2t"]
 
 [ext_resource type="Theme" uid="uid://6rs8qxcigfgu" path="res://engine/tools/tools_theme.tres" id="1_uw6ru"]
+[ext_resource type="Script" uid="uid://cukta4vr04w0g" path="res://engine/tools/song_editor/song_editor.gd" id="2_hbxcs"]
 [ext_resource type="PackedScene" uid="uid://bvvslny5ikhal" path="res://engine/tools/song_editor/setup/setup.tscn" id="2_uik1o"]
+[ext_resource type="PackedScene" uid="uid://bpp8oi66lun3s" path="res://engine/tools/song_editor/chart_editor/chart_editor.tscn" id="3_u87iw"]
 
-[node name="SongEditor" type="Control" unique_id=955268181]
+[node name="SongEditor" type="Control" unique_id=955268181 node_paths=PackedStringArray("tabs")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,6 +13,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_uw6ru")
+script = ExtResource("2_hbxcs")
+tabs = NodePath("RootPanel/Tabs")
 
 [node name="RootPanel" type="PanelContainer" parent="." unique_id=1215750871]
 layout_mode = 1
@@ -23,23 +27,31 @@ theme_type_variation = &"InnerPanel"
 
 [node name="Tabs" type="TabContainer" parent="RootPanel" unique_id=363834991]
 layout_mode = 2
-current_tab = 0
+current_tab = 1
 
 [node name="Setup" parent="RootPanel/Tabs" unique_id=900946536 instance=ExtResource("2_uik1o")]
+visible = false
 layout_mode = 2
 
 [node name="Chart" type="Control" parent="RootPanel/Tabs" unique_id=488899630]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="Label" type="Label" parent="RootPanel/Tabs/Chart" unique_id=170906911]
+[node name="ChartEditor" parent="RootPanel/Tabs/Chart" unique_id=1465464071 instance=ExtResource("3_u87iw")]
+layout_mode = 1
+
+[node name="Events" type="Control" parent="RootPanel/Tabs" unique_id=606504559]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Label" type="Label" parent="RootPanel/Tabs/Events" unique_id=1588071320]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "not yet im lazy"
+text = "nothing yet..."
 horizontal_alignment = 1
 vertical_alignment = 1

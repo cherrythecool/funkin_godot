@@ -1,6 +1,8 @@
 extends CanvasLayer
 
 
+signal switched_mod(new_mod: String)
+
 @export var mods_replace_contents := false
 
 @export var selected := 0
@@ -74,6 +76,7 @@ func _input(event: InputEvent) -> void:
 		SaveData.set_save_value(&"module", "current_module", current_modules[selected])
 		SceneManager._return_scene_path = ""
 		ModLoader.load_mod(current_modules[selected])
+		switched_mod.emit(current_modules[selected])
 	elif event.is_action_pressed(&"menu_cancel"):
 		get_viewport().set_input_as_handled()
 		hide()

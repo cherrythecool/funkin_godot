@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://pc372g2dpnb3" path="res://engine/gameplay/huds/default_hud/countdown_container.gd" id="9_6w54d"]
 [ext_resource type="PackedScene" uid="uid://br57cux32f3cx" path="res://engine/gameplay/notes/strumline_2d/4k_strumline.tscn" id="9_npu1g"]
 
-[node name="DefaultHUD" type="Control" unique_id=1372711265 node_paths=PackedStringArray("player_renderer", "opponent_renderer", "health_bar", "countdown_container", "time_bar", "rating_container")]
+[node name="DefaultHUD" type="Control" unique_id=1372711265 node_paths=PackedStringArray("player_strumline", "opponent_strumline", "health_bar", "countdown_container", "time_bar", "rating_container")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,8 +18,8 @@ grow_vertical = 2
 pivot_offset = Vector2(640, 360)
 mouse_filter = 2
 script = ExtResource("1_hv0yb")
-player_renderer = NodePath("PlayerStrumline2D")
-opponent_renderer = NodePath("OpponentStrumline2D")
+player_strumline = NodePath("PlayerStrumline2D")
+opponent_strumline = NodePath("OpponentStrumline2D")
 health_bar = NodePath("HealthBar")
 countdown_container = NodePath("CountdownContainer")
 time_bar = NodePath("TimeBar")

@@ -26,8 +26,8 @@ static func sort_events(a: EventData, b: EventData) -> bool:
 static func load_chart(song_folder: String, difficulty: StringName) -> Chart:
 	difficulty = difficulty.to_lower()
 
-	if ResourceLoader.exists("%s/charts/%s.tres" % [song_folder, difficulty], "Chart"):
-		return load("%s/charts/%s.tres" % [song_folder, difficulty])
+	if ResourceLoader.exists("%s/charts/%s.res" % [song_folder, difficulty], "Chart"):
+		return load("%s/charts/%s.res" % [song_folder, difficulty])
 	elif VSliceChart.is_vslice(song_folder, difficulty):
 		return VSliceChart.load_vslice(song_folder, difficulty)
 	elif LegacyFunkinChart.is_legacy(song_folder, difficulty):

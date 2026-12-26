@@ -92,6 +92,7 @@ static func load_legacy(song_folder: String, difficulty: StringName) -> Chart:
 			must_hit = section.mustHitSection
 			chart.events.push_back(CameraPan.new(time, &"player" if must_hit else &"opponent"))
 
+		var alt_opponents: bool = section.get("altAnim", false)
 		var section_length: float = section.get("sectionBeats", 4.0)
 		var beat_delta: float = 60.0 / bpm
 		for note: Array in section.sectionNotes:
@@ -122,7 +123,12 @@ static func load_legacy(song_folder: String, difficulty: StringName) -> Chart:
 			if note.size() > 3 and note[3] is String:
 				note_data.type = StringName(note[3])
 			else:
-				note_data.type = &"default"
+				if note.size() > 3 and (
+					(alt_opponents and side == &"opponent") or (note[3] is bool and note[3])
+				):
+					note_data.type = &"alt"
+				else:
+					note_data.type = &"default"
 
 			chart.strumlines[side].add_note(note_data)
 

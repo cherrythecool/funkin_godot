@@ -18,7 +18,7 @@ func _on_note_spawned(note: Note2D, strumline_key: StringName) -> void:
 		return
 
 	# You can modify anything about a visible Note2D here.
-	# (Only applicable if using a HUD that has either player_renderer or opponent_renderer
+	# (Only applicable if using a HUD that has either player_strumline or opponent_strumline
 	# as variables which are also of type Strumline2D. Otherwise you must bind this
 	# function yourself)
 	note.modulate = Color.RED

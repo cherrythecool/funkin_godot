@@ -6,9 +6,62 @@
 [ext_resource type="Script" uid="uid://cfciepj21s1yu" path="res://engine/tools/song_editor/chart_editor/key_label.gd" id="2_qjyff"]
 [ext_resource type="Texture2D" uid="uid://bgp8r40iulq8w" path="res://engine/tools/arrow_right.svg" id="4_m8nrt"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m8nrt"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_bottom_right = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yx4qe"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+corner_radius_bottom_right = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uuxpc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_bottom_right = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jt8kb"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wxrk1"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1at25"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+corner_radius_bottom_left = 8
+corner_detail = 5
+
 [node name="Strumline" type="PanelContainer" unique_id=1795869008 node_paths=PackedStringArray("key_label", "move_left", "move_right", "hitsound")]
 custom_minimum_size = Vector2(192, 0)
-clip_contents = true
 size_flags_horizontal = 0
 theme_type_variation = &"InnerPanel"
 script = ExtResource("1_6lokc")
@@ -35,6 +88,11 @@ stretch_mode = 1
 
 [node name="MoveLeft" type="Button" parent="Items/AspectRatioContainer" unique_id=629962376]
 layout_mode = 2
+focus_mode = 3
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_m8nrt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yx4qe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uuxpc")
 icon = ExtResource("2_64qws")
 icon_alignment = 1
 
@@ -55,5 +113,10 @@ stretch_mode = 1
 
 [node name="MoveRight" type="Button" parent="Items/AspectRatioContainer2" unique_id=1427314583]
 layout_mode = 2
+focus_mode = 3
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_jt8kb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wxrk1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1at25")
 icon = ExtResource("4_m8nrt")
 icon_alignment = 1

@@ -1,3 +1,4 @@
+class_name ChartEditor
 extends Control
 
 
@@ -7,7 +8,14 @@ static var last_play_time: float = -1
 
 static var song_name: StringName = &"bopeebo_erect"
 static var difficulty: StringName = &"nightmare"
-static var songs_folder: String = "res://mods/funkin/songs/"
+static var songs_folder: String = "res://mods/funkin/songs/":
+	set(v):
+		if songs_folder != v:
+			songs_folder = v
+
+		if not songs_folder.ends_with("/"):
+			songs_folder = songs_folder + "/"
+
 static var note_snapping: float = 1.0
 
 static var hitsounds: bool = false
@@ -36,6 +44,11 @@ var strumline_scene: PackedScene = load("uid://cqfutljqtrg70")
 
 
 func _ready() -> void:
+	if is_instance_valid(ModSwitcher):
+		ModSwitcher.switched_mod.connect(func(_new_mod: String) -> void:
+			clear_game_settings()
+		)
+
 	if not chart:
 		load_chart_from_current()
 
@@ -62,6 +75,9 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+
 	if event is InputEventPanGesture:
 		if event.delta.abs().y > 0.0:
 			shift_time(-event.delta.y * Conductor.beat_delta)
@@ -191,18 +207,19 @@ func _on_file_index_pressed(index: int) -> void:
 		"New":
 			new_window.reset_and_open()
 		"Close":
+			clear_game_settings()
 			SceneManager.swap_to_file("uid://bwcdjku7iww5m")
 		"Set Songs Folder":
 			songs_folder_dialog.popup_centered()
 		"Save":
 			var charts_path := "%s%s/charts" % [songs_folder, song_name]
-			var save_path := "%s/%s.tres" % [charts_path, difficulty]
+			var save_path := "%s/%s.res" % [charts_path, difficulty]
 			if not DirAccess.dir_exists_absolute(charts_path):
 				DirAccess.make_dir_recursive_absolute(charts_path)
 
 			chart.take_over_path(save_path)
 			chart.prepare_for_save()
-			ResourceSaver.save(chart, save_path)
+			ResourceSaver.save(chart, save_path, ResourceSaver.FLAG_COMPRESS)
 		"Save As":
 			pass
 
@@ -241,3 +258,11 @@ func _on_view_index_pressed(index: int) -> void:
 			sound_settings_window.song_volume_slider.value = song_player.volume_linear * 100.0
 			sound_settings_window.hitsound_volume_slider.value = hitsound_volume * 100.0
 			sound_settings_window.popup()
+
+
+func clear_game_settings() -> void:
+	chart = null
+	metadata = null
+	last_play_time = -1
+	Game.load_settings[&"chart"] = null
+	Game.load_settings[&"chart_keep"] = false

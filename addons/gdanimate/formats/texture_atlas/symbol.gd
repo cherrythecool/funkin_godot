@@ -43,10 +43,11 @@ func calculate_rect(
 		for frame: TextureAtlasFrame in layer.frames:
 			for element: TextureAtlasFrameElement in frame.elements:
 				if element is TextureAtlasSprite:
-					element.calculate_rect({
-						&"texture": spritemap[element.key],
-						&"transform": Transform2D.IDENTITY,
-					})
+					if element.key in spritemap:
+						element.calculate_rect({
+							&"texture": spritemap[element.key],
+							&"transform": Transform2D.IDENTITY,
+						})
 				elif element is TextureAtlasSymbolInstance:
 					element.calculate_rect({
 						&"spritemap": spritemap,

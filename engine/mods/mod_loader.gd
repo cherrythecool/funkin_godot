@@ -14,13 +14,17 @@ static var current_meta: ModMetadata
 @export_file("*.tscn") var hardcoded_scene_path := ""
 
 
+static func exists(module_name: String) -> bool:
+	return ResourceLoader.exists("res://mods/%s/module.tscn" % module_name)
+
+
 static func update_window(custom_meta: ModMetadata = null) -> void:
 	var meta := current_meta
 	if custom_meta:
 		meta = custom_meta
 
-	DisplayServer.window_set_title(meta.window_title)
-	DisplayServer.set_icon(meta.get_window_icon())
+	DisplayServer.window_set_title.call_deferred(meta.window_title)
+	DisplayServer.set_icon.call_deferred(meta.get_window_icon())
 
 
 static func load_mod(module_name: String) -> void:
@@ -46,4 +50,7 @@ func _enter_tree() -> void:
 		SceneManager.swap_to_file(hardcoded_scene_path)
 	else:
 		await ready
-		load_mod(SaveData.get_save_value(&"module", "current_module", "funkin"))
+		if ModLoader.exists(SaveData.get_save_value(&"module", "current_module", "funkin")):
+			load_mod(SaveData.get_save_value(&"module", "current_module", "funkin"))
+		else:
+			load_mod("template")

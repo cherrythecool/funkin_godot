@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://dlqfkp1j8mxhu" path="res://engine/tools/song_editor/chart_editor/sound_settings_window.gd" id="6_rl0o1"]
 [ext_resource type="Texture2D" uid="uid://b3ac3wi373b11" path="res://transgender_flag.svg" id="9_oa1xj"]
 [ext_resource type="Script" uid="uid://dk4levnj7ihug" path="res://engine/common/transgender_flag.gd" id="10_oa1xj"]
+[ext_resource type="Script" uid="uid://b606rswbwqg3w" path="res://engine/tools/song_editor/chart_editor/time_slider.gd" id="10_yxr44"]
 
 [node name="ChartEditor" type="Control" unique_id=1465464071 node_paths=PackedStringArray("song_player", "strumlines", "note_snap_option", "songs_folder_dialog", "new_window", "edit_chart_metadata_window", "sound_settings_window", "file", "edit", "view")]
 layout_mode = 3
@@ -23,7 +24,7 @@ grow_vertical = 2
 theme = ExtResource("1_d6mib")
 script = ExtResource("2_r008n")
 song_player = NodePath("SongPlayer")
-strumlines = NodePath("RootPanel/VBoxContainer/TheGrid/Strumlines")
+strumlines = NodePath("RootPanel/VBoxContainer/TheGrid/ScrollContainer/Strumlines")
 note_snap_option = NodePath("RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer/NoteSnapOption")
 songs_folder_dialog = NodePath("SongsFolderDialog")
 new_window = NodePath("NewChartWindow")
@@ -383,6 +384,19 @@ layout_mode = 2
 layout_mode = 2
 script = ExtResource("3_d6mib")
 
+[node name="VSeparator3" type="VSeparator" parent="RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer" unique_id=237981560]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="TimeSlider" type="HSlider" parent="RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer" unique_id=536411151 node_paths=PackedStringArray("chart_editor")]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.001
+script = ExtResource("10_yxr44")
+chart_editor = NodePath("../../../../../..")
+
 [node name="VSeparator2" type="VSeparator" parent="RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer" unique_id=1730710899]
 layout_mode = 2
 size_flags_horizontal = 10
@@ -410,8 +424,13 @@ script = ExtResource("6_2x6jg")
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Strumlines" type="HBoxContainer" parent="RootPanel/VBoxContainer/TheGrid" unique_id=173867271]
+[node name="ScrollContainer" type="ScrollContainer" parent="RootPanel/VBoxContainer/TheGrid" unique_id=2137754015]
 layout_mode = 2
+
+[node name="Strumlines" type="HBoxContainer" parent="RootPanel/VBoxContainer/TheGrid/ScrollContainer" unique_id=173867271]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 alignment = 1
 
 [node name="WokeMob" type="TextureRect" parent="." unique_id=286267499]
@@ -419,8 +438,6 @@ modulate = Color(1, 1, 1, 0.1)
 layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("9_oa1xj")
 expand_mode = 1

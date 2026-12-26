@@ -6,8 +6,8 @@ extends Control
 @export var bump_interval: int = 4
 @export var zoom_lerping: bool = true
 
-@export var player_renderer: Strumline2D
-@export var opponent_renderer: Strumline2D
+@export var player_strumline: Strumline2D
+@export var opponent_strumline: Strumline2D
 
 @export var health_bar: CanvasItem
 @export var countdown_container: CanvasItem
@@ -63,16 +63,16 @@ func _on_setup() -> void:
 	var strumlines := game.strumlines
 	if strumlines.has(&"player"):
 		var plr_strums := strumlines[&"player"]
-		player_renderer.parent = plr_strums
+		player_strumline.parent = plr_strums
 	else:
-		player_renderer.hide()
+		player_strumline.hide()
 
 	if strumlines.has(&"opponent"):
 		var opp_strums := strumlines[&"opponent"]
 		opp_strums.note_hit.connect(_on_first_opponent_note, CONNECT_ONE_SHOT)
-		opponent_renderer.parent = opp_strums
+		opponent_strumline.parent = opp_strums
 	else:
-		opponent_renderer.hide()
+		opponent_strumline.hide()
 
 	set_downscroll(downscroll)
 	setup.emit()
@@ -118,21 +118,21 @@ func _on_first_opponent_note(_note: NoteData) -> void:
 
 
 func set_downscroll(value: bool) -> void:
-	if player_renderer:
-		player_renderer.downscroll = value
-		player_renderer.position.y = 720.0 - 100.0 if value else 100.0
+	if player_strumline:
+		player_strumline.downscroll = value
+		player_strumline.position.y = 720.0 - 100.0 if value else 100.0
 
-	if opponent_renderer:
-		opponent_renderer.downscroll = value
-		opponent_renderer.position.y = 720.0 - 100.0 if value else 100.0
+	if opponent_strumline:
+		opponent_strumline.downscroll = value
+		opponent_strumline.position.y = 720.0 - 100.0 if value else 100.0
 
 	downscroll_changed.emit(value)
 
 
 func set_middlescroll(value: bool) -> void:
-	if player_renderer:
-		player_renderer.position.x = 640.0 if value else 960.0
+	if player_strumline:
+		player_strumline.position.x = 640.0 if value else 960.0
 
-	if opponent_renderer:
-		opponent_renderer.visible = not value
-		opponent_renderer.position.x = 320.0
+	if opponent_strumline:
+		opponent_strumline.visible = not value
+		opponent_strumline.position.x = 320.0
