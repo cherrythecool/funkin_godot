@@ -146,7 +146,7 @@ func sync_to_target(delta: float) -> void:
 		return
 
 	var desync := audio_time - raw_time
-	if absf(desync) > MAX_DESYNC:
+	if absf(desync) > MAX_DESYNC * rate:
 		raw_time = audio_time
 	else:
 		# if shit starts desyncing over time try to like move the time over

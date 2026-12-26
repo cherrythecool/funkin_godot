@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://caw6lhraqr2hr"]
+
+[ext_resource type="Script" uid="uid://cjjfg047d86ee" path="res://mods/template/module.gd" id="1_kwe0p"]
+
+[node name="TemplateModule" type="Node" unique_id=1459882528]
+script = ExtResource("1_kwe0p")
+target_scene = "uid://bebcbfnwxaib7"
