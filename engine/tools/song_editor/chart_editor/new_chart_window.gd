@@ -78,7 +78,7 @@ func _on_create_button_pressed() -> void:
 	_on_close_requested()
 
 	var base_path := "%s%s" % [chart_editor.songs_folder, song_name]
-	var chart_path := "%s/charts/%s.tres" % [base_path, difficulty]
+	var chart_path := "%s/charts/%s.res" % [base_path, difficulty]
 	if ResourceLoader.exists(chart_path, "Chart"):
 		printerr("Can't make new chart over existing chart, delete the chart or open it!")
 		return
@@ -94,10 +94,10 @@ func _on_create_button_pressed() -> void:
 
 	var chart := Chart.new()
 	chart.scroll_speed = scroll_speed
-	chart.timing_changes.push_back(initial_change)
+	chart.timing_changes.push_front(initial_change)
 	chart.prepare_for_save()
 	chart.take_over_path(chart_path)
-	ResourceSaver.save(chart, chart_path)
+	ResourceSaver.save(chart, chart_path, ResourceSaver.FLAG_COMPRESS)
 
 	chart_editor.song_name = song_name
 	chart_editor.difficulty = difficulty

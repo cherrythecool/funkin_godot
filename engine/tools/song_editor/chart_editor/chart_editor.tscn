@@ -8,13 +8,15 @@
 [ext_resource type="Script" uid="uid://cxmcjcv8i7xlo" path="res://engine/tools/song_editor/chart_editor/song_label.gd" id="3_r008n"]
 [ext_resource type="Texture2D" uid="uid://dp1ove425iwyu" path="res://engine/tools/folder_icon.svg" id="4_03s6l"]
 [ext_resource type="Script" uid="uid://dk8xcfgx1x0t8" path="res://engine/tools/song_editor/chart_editor/edit_chart_metadata_window.gd" id="5_i8gh0"]
+[ext_resource type="Script" uid="uid://dpilvqmnpptrh" path="res://engine/tools/song_editor/chart_editor/save_chat_as_window.gd" id="5_ymt41"]
 [ext_resource type="Script" uid="uid://caq5rotwhgw1a" path="res://engine/tools/song_editor/chart_editor/note_snap_option.gd" id="6_2x6jg"]
 [ext_resource type="Script" uid="uid://dlqfkp1j8mxhu" path="res://engine/tools/song_editor/chart_editor/sound_settings_window.gd" id="6_rl0o1"]
 [ext_resource type="Texture2D" uid="uid://b3ac3wi373b11" path="res://transgender_flag.svg" id="9_oa1xj"]
 [ext_resource type="Script" uid="uid://dk4levnj7ihug" path="res://engine/common/transgender_flag.gd" id="10_oa1xj"]
 [ext_resource type="Script" uid="uid://b606rswbwqg3w" path="res://engine/tools/song_editor/chart_editor/time_slider.gd" id="10_yxr44"]
 
-[node name="ChartEditor" type="Control" unique_id=1465464071 node_paths=PackedStringArray("song_player", "strumlines", "note_snap_option", "songs_folder_dialog", "new_window", "edit_chart_metadata_window", "sound_settings_window", "file", "edit", "view")]
+[node name="ChartEditor" type="Control" unique_id=1465464071 node_paths=PackedStringArray("song_player", "strumlines", "note_snap_option", "songs_folder_dialog", "file", "edit", "view", "new_window", "edit_chart_metadata_window", "sound_settings_window", "save_chart_as_window")]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,15 +29,15 @@ song_player = NodePath("SongPlayer")
 strumlines = NodePath("RootPanel/VBoxContainer/TheGrid/ScrollContainer/Strumlines")
 note_snap_option = NodePath("RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer/NoteSnapOption")
 songs_folder_dialog = NodePath("SongsFolderDialog")
-new_window = NodePath("NewChartWindow")
-edit_chart_metadata_window = NodePath("EditChartMetadataWindow")
-sound_settings_window = NodePath("SoundSettingsWindow")
 file = NodePath("RootPanel/VBoxContainer/MenuBar/File")
 edit = NodePath("RootPanel/VBoxContainer/MenuBar/Edit")
 view = NodePath("RootPanel/VBoxContainer/MenuBar/View")
+new_window = NodePath("NewChartWindow")
+edit_chart_metadata_window = NodePath("EditChartMetadataWindow")
+sound_settings_window = NodePath("SoundSettingsWindow")
+save_chart_as_window = NodePath("SaveChatAsWindow")
 
 [node name="SongPlayer" type="AudioStreamPlayer" parent="." unique_id=1218513608]
-process_mode = 3
 
 [node name="SongsFolderDialog" type="FileDialog" parent="." unique_id=138385978]
 initial_position = 1
@@ -176,6 +178,113 @@ disabled = true
 text = "Create"
 
 [node name="CancelButton" type="Button" parent="NewChartWindow/RootPanel/VBoxContainer/MarginContainer/HBoxContainer3" unique_id=1460968659]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "Cancel"
+
+[node name="SaveChatAsWindow" type="Window" parent="." unique_id=410978224 node_paths=PackedStringArray("chart_editor", "songs_folder_line", "song_name_edit", "difficulty_name_edit", "save_button")]
+oversampling_override = 1.0
+title = "Save Chart As"
+initial_position = 1
+size = Vector2i(480, 320)
+visible = false
+transient = true
+transient_to_focused = true
+exclusive = true
+theme = ExtResource("1_d6mib")
+script = ExtResource("5_ymt41")
+chart_editor = NodePath("..")
+songs_folder_line = NodePath("RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer4/SongsFolderLine")
+song_name_edit = NodePath("RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer/SongNameEdit")
+difficulty_name_edit = NodePath("RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer2/DifficultyNameEdit")
+save_button = NodePath("RootPanel/VBoxContainer/MarginContainer/HBoxContainer3/SaveButton")
+
+[node name="RootPanel" type="PanelContainer" parent="SaveChatAsWindow" unique_id=607583728]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SaveChatAsWindow/RootPanel" unique_id=2078791745]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SaveChatAsWindow/RootPanel/VBoxContainer" unique_id=652800679]
+layout_mode = 2
+size_flags_vertical = 19
+
+[node name="MarginContainer" type="MarginContainer" parent="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer" unique_id=545950883]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer" unique_id=1155437143]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=925727143]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=411776821]
+layout_mode = 2
+text = "Songs Folder"
+
+[node name="SongsFolderLine" type="LineEdit" parent="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1772901436]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "res://mods/funkin/songs/"
+editable = false
+
+[node name="ChangeSongsFolder" type="Button" parent="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=440671009]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+icon = ExtResource("4_03s6l")
+icon_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=2039067476]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=550991703]
+layout_mode = 2
+text = "Song Name"
+
+[node name="SongNameEdit" type="LineEdit" parent="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1384983998]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Folder name like lowercase 'dad_battle'"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=2133563836]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=761709797]
+layout_mode = 2
+text = "Difficulty"
+
+[node name="DifficultyNameEdit" type="LineEdit" parent="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1209187120]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "File name like the lowercase 'hard'"
+
+[node name="MarginContainer" type="MarginContainer" parent="SaveChatAsWindow/RootPanel/VBoxContainer" unique_id=1750206902]
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="SaveChatAsWindow/RootPanel/VBoxContainer/MarginContainer" unique_id=607284128]
+layout_mode = 2
+size_flags_vertical = 10
+alignment = 1
+
+[node name="SaveButton" type="Button" parent="SaveChatAsWindow/RootPanel/VBoxContainer/MarginContainer/HBoxContainer3" unique_id=1006422456]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+disabled = true
+text = "Save"
+
+[node name="CancelButton" type="Button" parent="SaveChatAsWindow/RootPanel/VBoxContainer/MarginContainer/HBoxContainer3" unique_id=971412847]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
@@ -334,7 +443,6 @@ item_2/text = "Save"
 item_2/id = 2
 item_3/text = "Save As"
 item_3/id = 3
-item_3/disabled = true
 item_4/text = "Set Songs Folder"
 item_4/id = 5
 item_5/text = "Close"
@@ -465,6 +573,12 @@ script = ExtResource("10_oa1xj")
 [connection signal="value_changed" from="NewChartWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer5/ScrollSpeedBox" to="NewChartWindow" method="_on_scroll_speed_box_value_changed"]
 [connection signal="pressed" from="NewChartWindow/RootPanel/VBoxContainer/MarginContainer/HBoxContainer3/CreateButton" to="NewChartWindow" method="_on_create_button_pressed"]
 [connection signal="pressed" from="NewChartWindow/RootPanel/VBoxContainer/MarginContainer/HBoxContainer3/CancelButton" to="NewChartWindow" method="_on_cancel_button_pressed"]
+[connection signal="close_requested" from="SaveChatAsWindow" to="SaveChatAsWindow" method="_on_close_requested"]
+[connection signal="pressed" from="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer4/ChangeSongsFolder" to="SongsFolderDialog" method="popup_centered"]
+[connection signal="text_changed" from="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer/SongNameEdit" to="SaveChatAsWindow" method="_on_song_name_edit_text_changed"]
+[connection signal="text_changed" from="SaveChatAsWindow/RootPanel/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer2/DifficultyNameEdit" to="SaveChatAsWindow" method="_on_difficulty_name_edit_text_changed"]
+[connection signal="pressed" from="SaveChatAsWindow/RootPanel/VBoxContainer/MarginContainer/HBoxContainer3/SaveButton" to="SaveChatAsWindow" method="_on_create_button_pressed"]
+[connection signal="pressed" from="SaveChatAsWindow/RootPanel/VBoxContainer/MarginContainer/HBoxContainer3/CancelButton" to="SaveChatAsWindow" method="_on_cancel_button_pressed"]
 [connection signal="close_requested" from="EditChartMetadataWindow" to="EditChartMetadataWindow" method="_on_close_requested"]
 [connection signal="value_changed" from="EditChartMetadataWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer/ScrollSpeedBox" to="EditChartMetadataWindow" method="_on_scroll_speed_box_value_changed"]
 [connection signal="value_changed" from="EditChartMetadataWindow/RootPanel/MarginContainer/VBoxContainer/HBoxContainer2/BPMBox" to="EditChartMetadataWindow" method="_on_bpm_box_value_changed"]

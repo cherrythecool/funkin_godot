@@ -70,6 +70,7 @@ func apply_skin(skin: NoteSkin) -> void:
 		splash.scale = skin.splash_scale
 		splash.material = skin.get_splash_material()
 		splash.sprite_frames = skin.get_splash_frames()
+		splash.hide()
 
 
 func play_splash() -> void:

@@ -33,12 +33,17 @@ signal songs_folder_changed
 @export var strumlines: HBoxContainer
 @export var note_snap_option: OptionButton
 @export var songs_folder_dialog: FileDialog
-@export var new_window: Window
-@export var edit_chart_metadata_window: Window
-@export var sound_settings_window: Window
+
+@export_group("Popup Menus")
 @export var file: PopupMenu
 @export var edit: PopupMenu
 @export var view: PopupMenu
+
+@export_group("Windows")
+@export var new_window: Window
+@export var edit_chart_metadata_window: Window
+@export var sound_settings_window: Window
+@export var save_chart_as_window: Window
 
 var strumline_scene: PackedScene = load("uid://cqfutljqtrg70")
 
@@ -221,7 +226,7 @@ func _on_file_index_pressed(index: int) -> void:
 			chart.prepare_for_save()
 			ResourceSaver.save(chart, save_path, ResourceSaver.FLAG_COMPRESS)
 		"Save As":
-			pass
+			save_chart_as_window.popup_centered()
 
 
 func _on_edit_index_pressed(index: int) -> void:
