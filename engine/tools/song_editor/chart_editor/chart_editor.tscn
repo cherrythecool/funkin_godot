@@ -35,6 +35,7 @@ edit = NodePath("RootPanel/VBoxContainer/MenuBar/Edit")
 view = NodePath("RootPanel/VBoxContainer/MenuBar/View")
 
 [node name="SongPlayer" type="AudioStreamPlayer" parent="." unique_id=1218513608]
+process_mode = 3
 
 [node name="SongsFolderDialog" type="FileDialog" parent="." unique_id=138385978]
 initial_position = 1

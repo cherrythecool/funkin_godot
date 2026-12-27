@@ -61,18 +61,22 @@ func _on_setup() -> void:
 		countdown_container.hud_skin = hud_skin
 
 	var strumlines := game.strumlines
-	if strumlines.has(&"player"):
-		var plr_strums := strumlines[&"player"]
-		player_strumline.parent = plr_strums
-	else:
-		player_strumline.hide()
+	if player_strumline:
+		if strumlines.has(&"player"):
+			var plr_strums := strumlines[&"player"]
+			player_strumline.parent = plr_strums
+		else:
+			player_strumline.hide()
 
 	if strumlines.has(&"opponent"):
 		var opp_strums := strumlines[&"opponent"]
 		opp_strums.note_hit.connect(_on_first_opponent_note, CONNECT_ONE_SHOT)
-		opponent_strumline.parent = opp_strums
+
+		if opponent_strumline:
+			opponent_strumline.parent = opp_strums
 	else:
-		opponent_strumline.hide()
+		if opponent_strumline:
+			opponent_strumline.hide()
 
 	set_downscroll(downscroll)
 	setup.emit()
