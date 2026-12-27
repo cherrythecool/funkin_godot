@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bebcbfnwxaib7"]
 
-[ext_resource type="PackedScene" uid="uid://bhack4iq5f6qa" path="res://engine/menus/freeplay_menu.tscn" id="1_amtol"]
+[ext_resource type="PackedScene" uid="uid://bhack4iq5f6qa" path="res://mods/template/menus/freeplay_menu.tscn" id="1_amtol"]
 
 [node name="FreeplayMenu" unique_id=1733449955 instance=ExtResource("1_amtol")]
 songs_folder = "res://mods/template/songs/"

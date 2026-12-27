@@ -149,15 +149,18 @@ volume_max = NodePath("Sounds/VolumeMax")
 stream = ExtResource("3_gtm6u")
 volume_db = 3.0
 max_polyphony = 4
+bus = &"SFX"
 
 [node name="VolumeDown" type="AudioStreamPlayer" parent="Sounds" unique_id=1557540288]
 stream = ExtResource("2_x1qxr")
 volume_db = 3.0
 max_polyphony = 4
+bus = &"SFX"
 
 [node name="VolumeMax" type="AudioStreamPlayer" parent="Sounds" unique_id=409261063]
 stream = ExtResource("4_hul2l")
 max_polyphony = 4
+bus = &"SFX"
 
 [node name="CloseTimer" type="Timer" parent="." unique_id=1404560406]
 one_shot = true

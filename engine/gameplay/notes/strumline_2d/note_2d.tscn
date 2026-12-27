@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ce3uh43cfhcji" path="res://engine/gameplay/notes/strumline_2d/note_2d.gd" id="1_74fpt"]
 [ext_resource type="Script" uid="uid://bwf4k5hxjoqaw" path="res://engine/common/atlas_texture_rect.gd" id="2_e8wmc"]
-[ext_resource type="Texture2D" uid="uid://bbc06fsifnyro" path="res://engine/gameplay/styles/default/notes.png" id="3_74fpt"]
-[ext_resource type="SpriteFrames" uid="uid://b3r2xop0whqyf" path="res://engine/gameplay/styles/default/notes.res" id="3_oo5am"]
+[ext_resource type="Texture2D" uid="uid://bbc06fsifnyro" path="res://engine/gameplay/hud/default_hud/notes/notes.png" id="3_74fpt"]
+[ext_resource type="SpriteFrames" uid="uid://b3r2xop0whqyf" path="res://engine/gameplay/hud/default_hud/notes/notes.res" id="3_oo5am"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nh8mv"]
 atlas = ExtResource("3_74fpt")

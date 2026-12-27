@@ -28,11 +28,6 @@ var volume: float = -1.0:
 		if volume == value:
 			return
 
-		AudioServer.set_bus_volume_db(
-			0,
-			linear_to_db(value),
-		)
-
 		var buses: Dictionary = SaveData.get_save_value(&"core", "volume", {})
 		buses[&"Master"] = value
 		SaveData.set_save_value(&"core", "volume", buses)
@@ -46,8 +41,9 @@ var shake_timer: float = 0.0
 
 
 func _enter_tree() -> void:
-	hide()
 	SaveData.save_loaded.connect(_on_save_loaded)
+	SaveData.save_changed.connect(_on_save_changed)
+	hide()
 
 
 func _physics_process(delta: float) -> void:
@@ -119,13 +115,14 @@ func _on_save_loaded(file: StringName) -> void:
 	if file != &"core":
 		return
 
-	var buses: Dictionary = SaveData.get_save_value(&"core", "volume", {})
-	for bus: String in buses.keys():
-		var bus_index: int = AudioServer.get_bus_index(bus)
-		if bus_index < 0:
-			continue
+	_update_bus_volumes()
 
-		AudioServer.set_bus_volume_db(bus_index, linear_to_db(buses.get(bus, 1.0)))
+
+func _on_save_changed(file: StringName, key: Variant) -> void:
+	if file != &"core" or key != "volume":
+		return
+
+	_update_bus_volumes()
 
 
 func _on_tray_animation_finished(anim_name: StringName) -> void:
@@ -135,3 +132,13 @@ func _on_tray_animation_finished(anim_name: StringName) -> void:
 
 func _on_close_timer_timeout() -> void:
 	opening_animation.play(&"close")
+
+
+func _update_bus_volumes() -> void:
+	var buses: Dictionary = SaveData.get_save_value(&"core", "volume", {})
+	for bus: String in buses.keys():
+		var bus_index: int = AudioServer.get_bus_index(bus)
+		if bus_index < 0:
+			continue
+
+		AudioServer.set_bus_volume_db(bus_index, linear_to_db(buses.get(bus, 1.0)))

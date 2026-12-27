@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ktlymxin48f7"]
 
 [ext_resource type="Script" uid="uid://bwaptjq2lnb7" path="res://engine/gameplay/notes/strumline_2d/receptor_2d.gd" id="1_v5oph"]
-[ext_resource type="SpriteFrames" uid="uid://y8en4nx7mbuw" path="res://engine/gameplay/styles/default/receptors.res" id="2_v4kjs"]
-[ext_resource type="SpriteFrames" uid="uid://c6o1lsakoino4" path="res://engine/gameplay/styles/default/splashes.res" id="3_v4kjs"]
+[ext_resource type="SpriteFrames" uid="uid://y8en4nx7mbuw" path="res://engine/gameplay/hud/default_hud/notes/receptors.res" id="2_v4kjs"]
+[ext_resource type="SpriteFrames" uid="uid://c6o1lsakoino4" path="res://engine/gameplay/hud/default_hud/notes/splashes.res" id="3_v4kjs"]
 [ext_resource type="Script" uid="uid://cpkejflvxkxlu" path="res://engine/gameplay/notes/strumline_2d/splash.gd" id="4_08djf"]
 
 [sub_resource type="Animation" id="Animation_4h5q6"]

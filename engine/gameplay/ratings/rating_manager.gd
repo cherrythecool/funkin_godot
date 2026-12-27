@@ -52,6 +52,25 @@ func get_health_percent() -> float:
 	return health
 
 
+func get_accuracy() -> float:
+	if _total_notes_hit <= 0:
+		return 0.0
+	else:
+		return (_accumulated_accuracy / float(_total_notes_hit)) * 100.0
+
+
+func get_rank() -> StringName:
+	var value := &"N/A"
+	var current_accuracy := get_accuracy()
+	for accuracy_minimum: float in ranks:
+		if current_accuracy >= accuracy_minimum:
+			value = ranks[accuracy_minimum]
+		else:
+			break
+
+	return value
+
+
 func add_note_hit(time_diff: float, note: NoteData) -> void:
 	if not note.should_hit:
 		add_note_miss(note)
@@ -76,25 +95,6 @@ func add_note_miss(note: NoteData) -> void:
 		_apply_rating(miss_rating, note, note.miss_health_multiplier)
 
 	changed.emit()
-
-
-func get_accuracy() -> float:
-	if _total_notes_hit <= 0:
-		return 0.0
-	else:
-		return (_accumulated_accuracy / float(_total_notes_hit)) * 100.0
-
-
-func get_rank() -> StringName:
-	var value := &"N/A"
-	var current_accuracy := get_accuracy()
-	for accuracy_minimum: float in ranks:
-		if current_accuracy >= accuracy_minimum:
-			value = ranks[accuracy_minimum]
-		else:
-			break
-
-	return value
 
 
 func get_rating(time_diff: float) -> Rating:
