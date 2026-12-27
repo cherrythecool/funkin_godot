@@ -111,6 +111,9 @@ func _init() -> void:
 func _ready() -> void:
 	randomize()
 
+	if is_instance_valid(ModSwitcher):
+		ModSwitcher.switched_mod.connect(_on_switched_mod)
+
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	Input.use_accumulated_input = false
 
@@ -285,6 +288,8 @@ func load_chart() -> void:
 			load_settings[&"song_difficulty"],
 		)
 
+	load_settings[&"chart_keep"] = false
+
 	if not chart:
 		printerr("Failed to load chart for current song!")
 		return
@@ -342,3 +347,9 @@ func skip_to(seconds: float) -> void:
 
 	for key: StringName in strumlines:
 		strumlines[key].skip_missed_notes(1.0)
+
+
+func _on_switched_mod(_new_mod: String) -> void:
+	FunkinCamera2D.reset_persistent_values()
+	load_settings[&"chart"] = null
+	load_settings[&"chart_keep"] = false

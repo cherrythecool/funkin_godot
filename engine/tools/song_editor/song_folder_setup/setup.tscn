@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bvvslny5ikhal"]
 
-[ext_resource type="Script" uid="uid://c8wpgrwf342w" path="res://engine/tools/song_editor/setup/setup.gd" id="1_4860j"]
+[ext_resource type="Script" uid="uid://c8wpgrwf342w" path="res://engine/tools/song_editor/song_folder_setup/setup.gd" id="1_4860j"]
 
 [node name="Setup" type="PanelContainer" unique_id=900946536 node_paths=PackedStringArray("pick_folder_dialog", "difficulties", "folder_label")]
 script = ExtResource("1_4860j")

@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://6rs8qxcigfgu" path="res://engine/tools/tools_theme.tres" id="1_uw6ru"]
 [ext_resource type="Script" uid="uid://cukta4vr04w0g" path="res://engine/tools/song_editor/song_editor.gd" id="2_hbxcs"]
-[ext_resource type="PackedScene" uid="uid://bvvslny5ikhal" path="res://engine/tools/song_editor/setup/setup.tscn" id="2_uik1o"]
+[ext_resource type="PackedScene" uid="uid://bvvslny5ikhal" path="res://engine/tools/song_editor/song_folder_setup/setup.tscn" id="2_uik1o"]
 [ext_resource type="PackedScene" uid="uid://bpp8oi66lun3s" path="res://engine/tools/song_editor/chart_editor/chart_editor.tscn" id="3_u87iw"]
 
 [node name="SongEditor" type="Control" unique_id=955268181 node_paths=PackedStringArray("tabs")]
