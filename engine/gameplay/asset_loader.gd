@@ -172,6 +172,8 @@ func load_note_types(chart: Chart) -> void:
 	# base game ones if the mod doesn't override
 	var type_paths: PackedStringArray = [
 		"res://mods/%s/notes/types" % ModSwitcher.current_module,
+		"res://mods/%s/notes_types" % ModSwitcher.current_module,
+		"res://mods/%s/notes" % ModSwitcher.current_module,
 		"res://engine/gameplay/notes/types",
 	]
 

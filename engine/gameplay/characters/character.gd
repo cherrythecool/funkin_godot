@@ -90,7 +90,7 @@ func play_anim(anim: StringName, force: bool = false, special: bool = false) -> 
 	if (in_special_anim and not special) and animation_player.is_playing():
 		return
 	if not has_anim(anim):
-		push_warning("Character missing animation \"%s\"!" % [anim])
+		push_warning("Character (%s) missing animation \"%s\"!" % [name, anim])
 		return
 
 	in_special_anim = special
