@@ -79,7 +79,7 @@ func _on_create_button_pressed() -> void:
 
 	var base_path := "%s%s" % [chart_editor.songs_folder, song_name]
 	var chart_path := "%s/charts/%s.res" % [base_path, difficulty]
-	if ResourceLoader.exists(chart_path, "Chart"):
+	if ResourceLoader.exists(chart_path):
 		printerr("Can't make new chart over existing chart, delete the chart or open it!")
 		return
 

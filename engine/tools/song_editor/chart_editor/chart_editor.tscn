@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://wplptx8tu5uf" path="res://engine/tools/song_editor/chart_editor/time_label.gd" id="3_d6mib"]
 [ext_resource type="Script" uid="uid://cmyp4q2ky68gd" path="res://engine/tools/song_editor/chart_editor/menu_bar.gd" id="3_hpd6r"]
 [ext_resource type="Script" uid="uid://cxmcjcv8i7xlo" path="res://engine/tools/song_editor/chart_editor/song_label.gd" id="3_r008n"]
+[ext_resource type="AudioStream" uid="uid://bh3j6nw6rl8r8" path="res://engine/tools/pop.ogg" id="3_ut2pj"]
 [ext_resource type="Texture2D" uid="uid://dp1ove425iwyu" path="res://engine/tools/folder_icon.svg" id="4_03s6l"]
 [ext_resource type="Script" uid="uid://dk8xcfgx1x0t8" path="res://engine/tools/song_editor/chart_editor/edit_chart_metadata_window.gd" id="5_i8gh0"]
 [ext_resource type="Script" uid="uid://dpilvqmnpptrh" path="res://engine/tools/song_editor/chart_editor/save_chat_as_window.gd" id="5_ymt41"]
@@ -15,7 +16,7 @@
 [ext_resource type="Script" uid="uid://dk4levnj7ihug" path="res://engine/common/transgender_flag.gd" id="10_oa1xj"]
 [ext_resource type="Script" uid="uid://b606rswbwqg3w" path="res://engine/tools/song_editor/chart_editor/time_slider.gd" id="10_yxr44"]
 
-[node name="ChartEditor" type="Control" unique_id=1465464071 node_paths=PackedStringArray("song_player", "strumlines", "note_snap_option", "songs_folder_dialog", "file", "edit", "view", "new_window", "edit_chart_metadata_window", "sound_settings_window", "save_chart_as_window")]
+[node name="ChartEditor" type="Control" unique_id=1465464071 node_paths=PackedStringArray("song_player", "strumlines", "note_snap_option", "songs_folder_dialog", "saved_toast", "file", "edit", "view", "new_window", "edit_chart_metadata_window", "sound_settings_window", "save_chart_as_window", "save_sound")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -29,6 +30,7 @@ song_player = NodePath("SongPlayer")
 strumlines = NodePath("RootPanel/VBoxContainer/TheGrid/ScrollContainer/Strumlines")
 note_snap_option = NodePath("RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer/NoteSnapOption")
 songs_folder_dialog = NodePath("SongsFolderDialog")
+saved_toast = NodePath("RootPanel/VBoxContainer/TopBar/SavedToast")
 file = NodePath("RootPanel/VBoxContainer/MenuBar/File")
 edit = NodePath("RootPanel/VBoxContainer/MenuBar/Edit")
 view = NodePath("RootPanel/VBoxContainer/MenuBar/View")
@@ -36,8 +38,18 @@ new_window = NodePath("NewChartWindow")
 edit_chart_metadata_window = NodePath("EditChartMetadataWindow")
 sound_settings_window = NodePath("SoundSettingsWindow")
 save_chart_as_window = NodePath("SaveChatAsWindow")
+save_sound = NodePath("SFX/SaveSound")
 
 [node name="SongPlayer" type="AudioStreamPlayer" parent="." unique_id=1218513608]
+
+[node name="SFX" type="Node" parent="." unique_id=1202499511]
+
+[node name="SaveSound" type="AudioStreamPlayer" parent="SFX" unique_id=1941830659]
+stream = ExtResource("3_ut2pj")
+volume_db = -6.0
+pitch_scale = 1.2
+max_polyphony = 3
+bus = &"SFX"
 
 [node name="SongsFolderDialog" type="FileDialog" parent="." unique_id=138385978]
 initial_position = 1
@@ -538,6 +550,25 @@ popup/item_5/text = "512"
 popup/item_5/id = 3
 script = ExtResource("6_2x6jg")
 
+[node name="SavedToast" type="PanelContainer" parent="RootPanel/VBoxContainer/TopBar" unique_id=1865572727]
+visible = false
+modulate = Color(0.67578125, 1, 0.8024292, 1)
+z_index = 1
+custom_maximum_size = Vector2(128, -1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(16, 16)
+offset_transform_position_ratio = Vector2(0, 1)
+mouse_filter = 2
+theme_type_variation = &"ToastPanel"
+
+[node name="Label" type="Label" parent="RootPanel/VBoxContainer/TopBar/SavedToast" unique_id=787333804]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Saved!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="TheGrid" type="PanelContainer" parent="RootPanel/VBoxContainer" unique_id=603021206]
 layout_mode = 2
 size_flags_vertical = 3
@@ -552,7 +583,9 @@ size_flags_vertical = 3
 alignment = 1
 
 [node name="WokeMob" type="TextureRect" parent="." unique_id=286267499]
+visible = false
 modulate = Color(1, 1, 1, 0.1)
+z_index = 16
 layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
@@ -560,6 +593,7 @@ mouse_filter = 2
 texture = ExtResource("9_oa1xj")
 expand_mode = 1
 script = ExtResource("10_oa1xj")
+metadata/_edit_lock_ = true
 
 [connection signal="chart_loaded" from="." to="EditChartMetadataWindow" method="_on_chart_editor_chart_loaded"]
 [connection signal="snap_changed" from="." to="RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer/NoteSnapOption" method="_on_chart_editor_snap_changed" flags=6]

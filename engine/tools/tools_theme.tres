@@ -110,6 +110,13 @@ border_color = Color(0.77734375, 0.77734375, 0.77734375, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cynm6"]
 bg_color = Color(0.14453125, 0.14453125, 0.14453125, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ut2pj"]
+bg_color = Color(0.11328125, 0.11151123, 0.11151123, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
 [resource]
 default_font = ExtResource("1_djrnc")
 Button/constants/align_to_largest_stylebox = 1
@@ -139,4 +146,6 @@ PanelContainer/styles/panel = SubResource("StyleBoxFlat_5f061")
 PopupMenu/colors/font_hover_color = Color(1, 1, 1, 1)
 PopupMenu/styles/hover = SubResource("StyleBoxFlat_k7a22")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_cynm6")
+ToastPanel/base_type = &"PanelContainer"
+ToastPanel/styles/panel = SubResource("StyleBoxFlat_ut2pj")
 VBoxContainer/constants/separation = 8

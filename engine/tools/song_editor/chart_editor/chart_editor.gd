@@ -34,6 +34,9 @@ signal songs_folder_changed
 @export var note_snap_option: OptionButton
 @export var songs_folder_dialog: FileDialog
 
+@export_group("Toasts")
+@export var saved_toast: PanelContainer
+
 @export_group("Popup Menus")
 @export var file: PopupMenu
 @export var edit: PopupMenu
@@ -45,10 +48,16 @@ signal songs_folder_changed
 @export var sound_settings_window: Window
 @export var save_chart_as_window: Window
 
+@export_group("Sound Effects")
+@export var save_sound: AudioStreamPlayer
+
+var saved_toast_tween: Tween
 var strumline_scene: PackedScene = load("uid://cqfutljqtrg70")
 
 
 func _ready() -> void:
+	setup_shortcuts()
+
 	if is_instance_valid(ModSwitcher):
 		ModSwitcher.switched_mod.connect(func(_new_mod: String) -> void:
 			clear_game_settings()
@@ -120,7 +129,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func load_chart_from_current() -> void:
 	chart = Chart.load_chart(
-		"%s/%s" % [
+		"%s%s" % [
 			songs_folder,
 			song_name,
 		],
@@ -225,6 +234,15 @@ func _on_file_index_pressed(index: int) -> void:
 			chart.take_over_path(save_path)
 			chart.prepare_for_save()
 			ResourceSaver.save(chart, save_path, ResourceSaver.FLAG_COMPRESS)
+
+			saved_toast.show()
+			saved_toast.modulate.a = 1.0
+
+			saved_toast_tween = FunkinUtils.replace_tween(self, saved_toast_tween)
+			saved_toast_tween.tween_property(saved_toast, ^"modulate:a", 0.0, 1.0).set_delay(0.5)
+			saved_toast_tween.tween_property(saved_toast, ^"visible", false, 0)
+
+			save_sound.play()
 		"Save As":
 			save_chart_as_window.popup_centered()
 
@@ -271,3 +289,13 @@ func clear_game_settings() -> void:
 	last_play_time = -1
 	Game.load_settings[&"chart"] = null
 	Game.load_settings[&"chart_keep"] = false
+
+
+func setup_shortcuts() -> void:
+	var save_shortcut := Shortcut.new()
+	var save_key_event := InputEventKey.new()
+	save_key_event.keycode = KEY_S
+	save_key_event.ctrl_pressed = true
+	save_key_event.command_or_control_autoremap = true # Swaps Ctrl for Command on Mac.
+	save_shortcut.events = [save_key_event]
+	file.set_item_shortcut(2, save_shortcut)
