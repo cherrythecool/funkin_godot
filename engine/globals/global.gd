@@ -24,6 +24,7 @@ var main_window: Window = null
 
 var is_mobile: bool = false
 var use_high_dpi: bool = false
+var disable_pausing: bool = false
 
 
 func _ready() -> void:
@@ -47,6 +48,9 @@ func _on_focus_enter() -> void:
 	if not SaveData.get_save_value(&"core", "pause_when_unfocused"):
 		return
 
+	if disable_pausing:
+		return
+
 	get_tree().paused = was_paused
 
 
@@ -55,6 +59,10 @@ func _on_focus_exit() -> void:
 		return
 
 	was_paused = get_tree().paused
+
+	if disable_pausing:
+		return
+
 	get_tree().paused = true
 
 
