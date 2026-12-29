@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://c8wpgrwf342w" path="res://engine/tools/song_editor/song_folder_setup/setup.gd" id="1_4860j"]
 
 [node name="Setup" type="PanelContainer" unique_id=900946536 node_paths=PackedStringArray("pick_folder_dialog", "difficulties", "folder_label")]
+tooltip_text = "Quickly set up song folders with basic metadata"
 script = ExtResource("1_4860j")
 pick_folder_dialog = NodePath("PickFolderDialog")
-difficulties = NodePath("RootMargin/RootPanel/ContentsMargin/ContentsVBox/Difficulties")
-folder_label = NodePath("RootMargin/RootPanel/ContentsMargin/ContentsVBox/SongsFolderPicker/FolderLabel")
+difficulties = NodePath("RootPanel/ContentsMargin/ContentsVBox/Difficulties")
+folder_label = NodePath("RootPanel/ContentsMargin/ContentsVBox/SongsFolderPicker/FolderLabel")
 metadata/_tab_index = 0
 
 [node name="PickFolderDialog" type="FileDialog" parent="." unique_id=2102982113]
@@ -16,74 +17,73 @@ file_mode = 2
 show_hidden_files = true
 use_native_dialog = true
 
-[node name="RootMargin" type="MarginContainer" parent="." unique_id=189252514]
+[node name="RootPanel" type="PanelContainer" parent="." unique_id=1681482308]
 layout_mode = 2
 
-[node name="RootPanel" type="PanelContainer" parent="RootMargin" unique_id=1681482308]
-layout_mode = 2
-theme_type_variation = &"InnerPanel"
-
-[node name="ContentsMargin" type="MarginContainer" parent="RootMargin/RootPanel" unique_id=798640389]
+[node name="ContentsMargin" type="MarginContainer" parent="RootPanel" unique_id=798640389]
 layout_mode = 2
 
-[node name="ContentsVBox" type="VBoxContainer" parent="RootMargin/RootPanel/ContentsMargin" unique_id=2079478431]
+[node name="ContentsVBox" type="VBoxContainer" parent="RootPanel/ContentsMargin" unique_id=2079478431]
 layout_mode = 2
 
-[node name="SongsFolderPicker" type="HBoxContainer" parent="RootMargin/RootPanel/ContentsMargin/ContentsVBox" unique_id=1988777754]
+[node name="SongsFolderPicker" type="HBoxContainer" parent="RootPanel/ContentsMargin/ContentsVBox" unique_id=1988777754]
 layout_mode = 2
 
-[node name="PickButton" type="Button" parent="RootMargin/RootPanel/ContentsMargin/ContentsVBox/SongsFolderPicker" unique_id=1699420314]
+[node name="PickButton" type="Button" parent="RootPanel/ContentsMargin/ContentsVBox/SongsFolderPicker" unique_id=1699420314]
 layout_mode = 2
+theme_type_variation = &"InnerButton"
 text = "Pick Songs Folder"
 
-[node name="FolderLabel" type="Label" parent="RootMargin/RootPanel/ContentsMargin/ContentsVBox/SongsFolderPicker" unique_id=1843525485]
+[node name="FolderLabel" type="Label" parent="RootPanel/ContentsMargin/ContentsVBox/SongsFolderPicker" unique_id=1843525485]
 layout_mode = 2
 text = "res://mods/funkin/songs"
 
-[node name="HSeparator" type="HSeparator" parent="RootMargin/RootPanel/ContentsMargin/ContentsVBox" unique_id=912327209]
+[node name="HSeparator" type="HSeparator" parent="RootPanel/ContentsMargin/ContentsVBox" unique_id=912327209]
 layout_mode = 2
 
-[node name="MetadataLabel" type="Label" parent="RootMargin/RootPanel/ContentsMargin/ContentsVBox" unique_id=1590061004]
+[node name="MetadataLabel" type="Label" parent="RootPanel/ContentsMargin/ContentsVBox" unique_id=1590061004]
 layout_mode = 2
 text = "Metadata"
 
-[node name="SongNaming" type="HBoxContainer" parent="RootMargin/RootPanel/ContentsMargin/ContentsVBox" unique_id=503621046]
+[node name="SongNaming" type="HBoxContainer" parent="RootPanel/ContentsMargin/ContentsVBox" unique_id=503621046]
 layout_mode = 2
 
-[node name="FolderName" type="LineEdit" parent="RootMargin/RootPanel/ContentsMargin/ContentsVBox/SongNaming" unique_id=546248731]
+[node name="FolderName" type="LineEdit" parent="RootPanel/ContentsMargin/ContentsVBox/SongNaming" unique_id=546248731]
 custom_minimum_size = Vector2(192, 0)
 layout_mode = 2
 placeholder_text = "Song Name"
 
-[node name="DisplayName" type="LineEdit" parent="RootMargin/RootPanel/ContentsMargin/ContentsVBox/SongNaming" unique_id=1790357692]
+[node name="DisplayName" type="LineEdit" parent="RootPanel/ContentsMargin/ContentsVBox/SongNaming" unique_id=1790357692]
 custom_minimum_size = Vector2(192, 0)
 layout_mode = 2
 placeholder_text = "Display Name"
 
-[node name="MixName" type="LineEdit" parent="RootMargin/RootPanel/ContentsMargin/ContentsVBox/SongNaming" unique_id=2037620932]
+[node name="MixName" type="LineEdit" parent="RootPanel/ContentsMargin/ContentsVBox/SongNaming" unique_id=2037620932]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 placeholder_text = "Mix Name"
 
-[node name="Difficulties" type="HBoxContainer" parent="RootMargin/RootPanel/ContentsMargin/ContentsVBox" unique_id=1304408453]
+[node name="Difficulties" type="HBoxContainer" parent="RootPanel/ContentsMargin/ContentsVBox" unique_id=1304408453]
 layout_mode = 2
 
-[node name="NewDifficulty" type="Button" parent="RootMargin/RootPanel/ContentsMargin/ContentsVBox/Difficulties" unique_id=1456689992]
+[node name="NewDifficulty" type="Button" parent="RootPanel/ContentsMargin/ContentsVBox/Difficulties" unique_id=1456689992]
 layout_mode = 2
+theme_type_variation = &"InnerButton"
 text = "New Difficulty"
 
-[node name="HSeparator2" type="HSeparator" parent="RootMargin/RootPanel/ContentsMargin/ContentsVBox" unique_id=1863229501]
+[node name="HSeparator2" type="HSeparator" parent="RootPanel/ContentsMargin/ContentsVBox" unique_id=1863229501]
 layout_mode = 2
 
-[node name="CreateFolderButton" type="Button" parent="RootMargin/RootPanel/ContentsMargin/ContentsVBox" unique_id=760530292]
+[node name="CreateFolderButton" type="Button" parent="RootPanel/ContentsMargin/ContentsVBox" unique_id=760530292]
 layout_mode = 2
 size_flags_horizontal = 0
+theme_type_variation = &"InnerButton"
 text = "Create Song Folder"
 
 [connection signal="dir_selected" from="PickFolderDialog" to="." method="_on_pick_folder_dialog_dir_selected"]
-[connection signal="pressed" from="RootMargin/RootPanel/ContentsMargin/ContentsVBox/SongsFolderPicker/PickButton" to="." method="_on_pick_button_pressed"]
-[connection signal="text_changed" from="RootMargin/RootPanel/ContentsMargin/ContentsVBox/SongNaming/FolderName" to="." method="_on_folder_name_text_changed"]
-[connection signal="text_changed" from="RootMargin/RootPanel/ContentsMargin/ContentsVBox/SongNaming/DisplayName" to="." method="_on_display_name_text_changed"]
-[connection signal="text_changed" from="RootMargin/RootPanel/ContentsMargin/ContentsVBox/SongNaming/MixName" to="." method="_on_mix_name_text_changed"]
-[connection signal="pressed" from="RootMargin/RootPanel/ContentsMargin/ContentsVBox/Difficulties/NewDifficulty" to="." method="_on_new_difficulty_pressed"]
-[connection signal="pressed" from="RootMargin/RootPanel/ContentsMargin/ContentsVBox/CreateFolderButton" to="." method="_on_create_folder_button_pressed"]
+[connection signal="pressed" from="RootPanel/ContentsMargin/ContentsVBox/SongsFolderPicker/PickButton" to="." method="_on_pick_button_pressed"]
+[connection signal="text_changed" from="RootPanel/ContentsMargin/ContentsVBox/SongNaming/FolderName" to="." method="_on_folder_name_text_changed"]
+[connection signal="text_changed" from="RootPanel/ContentsMargin/ContentsVBox/SongNaming/DisplayName" to="." method="_on_display_name_text_changed"]
+[connection signal="text_changed" from="RootPanel/ContentsMargin/ContentsVBox/SongNaming/MixName" to="." method="_on_mix_name_text_changed"]
+[connection signal="pressed" from="RootPanel/ContentsMargin/ContentsVBox/Difficulties/NewDifficulty" to="." method="_on_new_difficulty_pressed"]
+[connection signal="pressed" from="RootPanel/ContentsMargin/ContentsVBox/CreateFolderButton" to="." method="_on_create_folder_button_pressed"]

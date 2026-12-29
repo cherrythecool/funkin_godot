@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://0dsvbqp5h38k"]
+
+[node name="Events" type="PanelContainer" unique_id=1856057142]
+visible = false
+tooltip_text = "Edit events and preview them when supported"
+metadata/_tab_index = 2
+
+[node name="Label" type="Label" parent="." unique_id=1214806492]
+layout_mode = 2
+text = "nothing yet..."
+horizontal_alignment = 1
+vertical_alignment = 1

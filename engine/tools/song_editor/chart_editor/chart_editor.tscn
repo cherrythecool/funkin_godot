@@ -12,8 +12,6 @@
 [ext_resource type="Script" uid="uid://dpilvqmnpptrh" path="res://engine/tools/song_editor/chart_editor/save_chat_as_window.gd" id="5_ymt41"]
 [ext_resource type="Script" uid="uid://caq5rotwhgw1a" path="res://engine/tools/song_editor/chart_editor/note_snap_option.gd" id="6_2x6jg"]
 [ext_resource type="Script" uid="uid://dlqfkp1j8mxhu" path="res://engine/tools/song_editor/chart_editor/sound_settings_window.gd" id="6_rl0o1"]
-[ext_resource type="Texture2D" uid="uid://b3ac3wi373b11" path="res://transgender_flag.svg" id="9_oa1xj"]
-[ext_resource type="Script" uid="uid://dk4levnj7ihug" path="res://engine/common/transgender_flag.gd" id="10_oa1xj"]
 [ext_resource type="Script" uid="uid://b606rswbwqg3w" path="res://engine/tools/song_editor/chart_editor/time_slider.gd" id="10_yxr44"]
 
 [node name="ChartEditor" type="Control" unique_id=1465464071 node_paths=PackedStringArray("song_player", "strumlines", "note_snap_option", "songs_folder_dialog", "saved_toast", "file", "edit", "view", "new_window", "edit_chart_metadata_window", "sound_settings_window", "save_chart_as_window", "save_sound")]
@@ -24,6 +22,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+tooltip_text = "Actually chart out songs"
 theme = ExtResource("1_d6mib")
 script = ExtResource("2_r008n")
 song_player = NodePath("SongPlayer")
@@ -581,19 +580,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
-
-[node name="WokeMob" type="TextureRect" parent="." unique_id=286267499]
-visible = false
-modulate = Color(1, 1, 1, 0.1)
-z_index = 16
-layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 720.0
-mouse_filter = 2
-texture = ExtResource("9_oa1xj")
-expand_mode = 1
-script = ExtResource("10_oa1xj")
-metadata/_edit_lock_ = true
 
 [connection signal="chart_loaded" from="." to="EditChartMetadataWindow" method="_on_chart_editor_chart_loaded"]
 [connection signal="snap_changed" from="." to="RootPanel/VBoxContainer/TopBar/MarginContainer/HBoxContainer/NoteSnapOption" method="_on_chart_editor_snap_changed" flags=6]

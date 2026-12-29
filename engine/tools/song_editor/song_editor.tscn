@@ -4,6 +4,10 @@
 [ext_resource type="Script" uid="uid://cukta4vr04w0g" path="res://engine/tools/song_editor/song_editor.gd" id="2_hbxcs"]
 [ext_resource type="PackedScene" uid="uid://bvvslny5ikhal" path="res://engine/tools/song_editor/song_folder_setup/setup.tscn" id="2_uik1o"]
 [ext_resource type="PackedScene" uid="uid://bpp8oi66lun3s" path="res://engine/tools/song_editor/chart_editor/chart_editor.tscn" id="3_u87iw"]
+[ext_resource type="Script" uid="uid://cpenbmai4cvwp" path="res://engine/tools/song_editor/tabs.gd" id="3_udcf8"]
+[ext_resource type="PackedScene" uid="uid://0dsvbqp5h38k" path="res://engine/tools/song_editor/events_editor/events_editor.tscn" id="5_kiyjf"]
+[ext_resource type="Texture2D" uid="uid://b3ac3wi373b11" path="res://transgender_flag.svg" id="5_qqcbp"]
+[ext_resource type="Script" uid="uid://dk4levnj7ihug" path="res://engine/common/transgender_flag.gd" id="6_kiyjf"]
 
 [node name="SongEditor" type="Control" unique_id=955268181 node_paths=PackedStringArray("tabs")]
 layout_mode = 3
@@ -27,31 +31,29 @@ theme_type_variation = &"InnerPanel"
 
 [node name="Tabs" type="TabContainer" parent="RootPanel" unique_id=363834991]
 layout_mode = 2
-current_tab = 1
+current_tab = 0
+script = ExtResource("3_udcf8")
 
 [node name="Setup" parent="RootPanel/Tabs" unique_id=900946536 instance=ExtResource("2_uik1o")]
-visible = false
 layout_mode = 2
 
-[node name="Chart" type="Control" parent="RootPanel/Tabs" unique_id=488899630]
+[node name="Chart" parent="RootPanel/Tabs" unique_id=1465464071 instance=ExtResource("3_u87iw")]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="ChartEditor" parent="RootPanel/Tabs/Chart" unique_id=1465464071 instance=ExtResource("3_u87iw")]
-layout_mode = 1
-
-[node name="Events" type="Control" parent="RootPanel/Tabs" unique_id=606504559]
-visible = false
+[node name="Events" parent="RootPanel/Tabs" unique_id=1856057142 instance=ExtResource("5_kiyjf")]
 layout_mode = 2
-metadata/_tab_index = 2
 
-[node name="Label" type="Label" parent="RootPanel/Tabs/Events" unique_id=1588071320]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "nothing yet..."
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="WokeMob" type="TextureRect" parent="." unique_id=131546874]
+visible = false
+modulate = Color(1, 1, 1, 0.1)
+z_index = 16
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("5_qqcbp")
+expand_mode = 1
+script = ExtResource("6_kiyjf")
+metadata/_edit_lock_ = true
